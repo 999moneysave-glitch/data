@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML TEST</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <style>
+        .answer {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        /* Style for the result popup */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            display: none;
+        }
+
+        .popup h2,
+        .name-section,
+        .timer {
+            background: linear-gradient(45deg, red, green, yellow, brown, pink, blue, green);
+            background-color: rgba(0, 0, 0, 0);
+            background-size: auto;
+            background-size: 300% 300%;
+            animation: color 12s ease-in-out infinite;
+            text-align: center;
+            color: white;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        .popup button,
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bolder;
+            margin-top: 20px;
+        }
+
+        .popup button:hover {
+            background-color: #45a049;
+        }
+
+        .timer {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #f3f3f3;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .name-section {
+            background-color: #f3f3f3;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+
+        #score {
+            visibility: hidden;
+        }
+
+
+
+
+
+
+
+        @keyframes color {
+            0% {
+                background-position: 0 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0 50%;
+            }
+        }
+
+        @media screen and (max-width:500px) {
+            .timer {
+                font-size: 15px;
+                padding: 2px;
+            }
+
+            .name-section h1 {
+                font-size: 20px;
+                margin-top: 25px;
+            }
+
+            .name-section p {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="timer" id="timer">Time Left: 2:00</div>
+    <div class="name-section">
+        <h1>HTML TEST</h1>
+        <P>Answer all the questions within the given time</P>
+        <label for="studentName" style="margin-bottom: 20px; display: inline-block;">Name:</label>
+        <input type="text" id="studentName" placeholder="Enter Your name">
+    </div>
+
+
+    <div id="content"></div>
+    <button onclick="submitAnswers()">Submit Answers</button>
+
+    <!-- Result Popup -->
+    <div id="resultPopup" class="popup">
+        <h2 id="resultMessage"></h2>
+        <button onclick="downloadFile()">Download Questions and Answers</button>
+    </div>
+
+    <p id="score">Your score: 0</p>
+
+    <script>
+        const questions = [
+            {
+                question: "1. What is HTML?",
+                options: [
+                    "a) HTML describes the structure of a webpage",
+                    "b) HTML is the standard markup language mainly used to create web pages",
+                    "c) HTML consists of a set of elements that helps the browser how to view the content",
+                    "d) All of the mentioned"
+                ],
+                answer: "d",
+                explanation: "HTML is the standard markup language mainly used to create web pages. HTML describes the structure and layout of a webpage. HTML consists of a series of elements that help the browser display content easily."
+            },
+            {
+                question: "2. Who is the father of HTML?",
+                options: [
+                    "a) Rasmus Lerdorf",
+                    "b) Tim Berners-Lee",
+                    "c) Brendan Eich",
+                    "d) Sergey Brin"
+                ],
+                answer: "b",
+                explanation: null
+            },
+            {
+                question: "3. HTML stands for __________",
+                options: [
+                    "a) HyperText Markup Language",
+                    "b) HyperText Machine Language",
+                    "c) HyperText Marking Language",
+                    "d) HighText Marking Language"
+                ],
+                answer: "a",
+                explanation: "HTML stands for “HyperText Markup Language”. HTML is the standard markup language mainly used to design and create web pages and web applications."
+            },
+            {
+                question: "4. What is the correct syntax of doctype in HTML5?",
+                options: [
+                    "a) < /doctype html>",
+                    "b) < doctype html>",
+                    "c) < doctype html!>",
+                    "d) < !doctype html>"
+                ],
+                answer: "d",
+                explanation: "The correct syntax of HTML5 doctype is <!doctype html>. It is the very first thing to write in HTML5. <!doctype html> or <!DOCTYPE HTML> both are the same because the ‘doctype’ keyword is not case sensitive."
+            },
+            {
+                question: "5. Which of the following is used to read an HTML page and render it?",
+                options: [
+                    "a) Web server",
+                    "b) Web network",
+                    "c) Web browser",
+                    "d) Web matrix"
+                ],
+                answer: "c",
+                explanation: "A web browser (commonly referred to as a browser) is a software application for retrieving, presenting, and traversing information resources on the World Wide Web."
+            },
+            {
+                question: "6. Which of the following is not a difference between HTML and XHTML?",
+                options: [
+                    "a) Charset in both HTML and XHTML is 'text/html'",
+                    "b) Tags and attributes are case-insensitive in HTML but not in XHTML",
+                    "c) Special characters must be escaped using character entities in XHTML unlike HTML",
+                    "d) Charset in HTML is 'text/html' whereas in XHTML it is 'application/xml+xhtml'"
+                ],
+                answer: "a",
+                explanation: "HTML is case-insensitive while XHTML is case-sensitive. In XHTML, special characters must be escaped using character entities but not in HTML."
+            },
+            {
+                "question": "7. Which of the following tag is used for inserting the largest heading in HTML?",
+                "options": ["a) head", "b) h1", "c) h6", "d) heading"],
+                "answer": "b",
+                "explanation": "Headings in HTML start from <h1> to <h6>, with <h1> being the largest heading and <h6> the smallest. These tags are used to create headings."
+            },
+            {
+                "question": "8. What is DOM in HTML?",
+                "options": ["a) Language dependent application programming", "b) Hierarchy of objects in ASP.NET", "c) Application programming interface", "d) Convention for representing and interacting with objects in HTML documents"],
+                "answer": "d",
+                "explanation": "The Document Object Model (DOM) is a cross-platform and language-independent application programming interface that represents an HTML, XHTML, or XML document as a tree structure. It allows interaction with the document objects."
+            },
+            {
+                "question": "9. In which part of the HTML is metadata contained?",
+                "options": ["a) head tag", "b) title tag", "c) html tag", "d) body tag"],
+                "answer": "a",
+                "explanation": "Metadata provides information about the HTML document and is placed in the <head> tag. It does not appear in the body of the page but contains essential information like the title and character encoding."
+            },
+            {
+                "question": "10. Which element is used to get highlighted text in HTML5?",
+                "options": ["a) < u>", "b) < mark>", "c) < highlight>", "d) < b>"],
+                "answer": "b",
+                "explanation": "The <mark> element is used to highlight a section of text, drawing attention to it. The <b> tag makes text bold, and the <u> tag underlines text."
+            },
+            {
+                "question": "11. Which of the following is not an HTML5 tag?",
+                "options": ["a) track", "b) video", "c) slider", "d) source"],
+                "answer": "c",
+                "explanation": "video tag is used to display video clips, <source> specifies multiple media resources, and <track> is used for text tracks in media elements. There is no <slider> tag in HTML5."
+            },
+            {
+                "question": "12. How do we write comments in HTML?",
+                "options": ["a) < /…….>", "b) < !……>", "c) < /……/>", "d) < …….!>"],
+                "answer": "b",
+                "explanation": "Comments in HTML are written between <!-- comment -->. Anything within these symbols will not be displayed in the browser."
+            },
+            
+              {
+                "question": "13. Which of the following elements in HTML5 defines video or movie content?",
+                "options": ["a) video tag", "b) movie tag", "c) audio tag", "d) media tag"],
+                "answer": "a",
+                "explanation": "The video element is used to embed video content in HTML5. The <audio> element is used for audio files, and <media> is not an HTML element."
+            },
+            {
+                "question": "14. Which of the following is not the element associated with the HTML table layout?",
+                "options": ["a) alignment", "b) color", "c) size", "d) spanning"],
+                "answer": "b",
+                "explanation": "The layout of an HTML table involves elements like size, spanning, and alignment. The color attribute is not directly related to table layout."
+            },
+            {
+                "question": "15. Which element is used for styling HTML5 layout?",
+                "options": ["a) CSS", "b) jQuery", "c) JavaScript", "d) PHP"],
+                "answer": "a",
+                "explanation": "CSS (Cascading Style Sheets) is used to style HTML5 layouts, including defining colors, fonts, and layout structures. jQuery, JavaScript, and PHP are not primarily used for styling."
+            },
+            {
+                "question": "16. Which HTML tag is used for making character appearance bold?",
+                "options": ["a) b tag ", "b) b and strong tag", "c) br tag ", "d) strong tag only"],
+                "answer": "b",
+                "explanation": "The <b> tag is used to make text bold. The <i> tag is used for italics, <u> for underlined text, and <br> for line breaks."
+            },
+            {
+                "question": "17. Which HTML tag is used to insert an image?",
+                "options": ["a)img tag with urc attribute", "b) img tag with alt attribute", "c) img tag with src attribute", "d) None of the above"],
+                "answer": "c",
+                "explanation": "The <img> tag is used to insert an image in an HTML page. It uses the src attribute to specify the image source and the alt attribute for alternative text."
+            },
+            {
+                "question": "18. HTML is a subset of ___________",
+                "options": ["a) SGMT", "b) SGML", "c) SGME", "d) XHTML"],
+                "answer": "b",
+                "explanation": "HTML is a subset of SGML (Standard Generalized Markup Language), which is a standard for defining document markups."
+            },
+            {
+                "question": "19. Which character is used to represent when a tag is closed in HTML?",
+                "options": ["a) #", "b) !", "c) /", "d) \\"],
+                "answer": "c",
+                "explanation": "In HTML, the forward slash (/) is used to close a tag. For example, </tag> is the closing tag."
+            },
+            {
+                "question": "20. Which of the following HTML code will make an image clickable?",
+                "options": [
+                    "a)  < a href='https://999moneysave.com/'>Home< /a>",
+                    "b)  < img src='img.jpg'><a href='img.jpg'>Home< /a>< /img>",
+                    "c)  < a href='https://999moneysave.com/'>Home< /a>< img src='img.jpg'/>",
+                    "d)  < a href='https://999moneysave.com/'>< img src='img.jpg'/>< /a>"
+                ],
+                "answer": "d",
+                "explanation": "To make an image clickable, it should be wrapped inside an <a> tag, which defines a hyperlink."
+            },
+
+            {
+                "question": "21. Among the following, which is the HTML paragraph tag?",
+                "options": ["a) < p>", "b) < pre>", "c) < hr>", "d) < a>"],
+                "answer": "a",
+                "explanation": "<p> tag is used for paragraph in HTML."
+            },
+            {
+                "question": "22. In HTML, which attribute is used to create a link that opens in a new window tab?",
+                "options": ["a) src=”_blank”", "b) alt=”_blank”", "c) target=”_self”", "d) target=”_blank”"],
+                "answer": "d",
+                "explanation": "Add the target=”_blank” attribute in the Anchor tag. target=”_blank” attribute makes a link open in a new window tab."
+            },
+            {
+                "question": "23. Which HTML element is used for short quote?",
+                "options": ["a) < em>", "b) < abbr>", "c) < q>", "d) < blockquote>"],
+                "answer": "c",
+                "explanation": "<em> element indicates emphasis, browser will show the contents of <em> element in italic. A section which is quoted from another source is specified by <blockquote>. The <abbr> defines abbreviation. We used <q> element for shorter quote. Browser put quote around <q> element."
+            },
+            {
+                "question": "24. Which of the following HTML tag is used to create an unordered list?",
+                "options": ["a) < ol>", "b) < ul>", "c) < li>", "d) < ll>"],
+                "answer": "b",
+                "explanation": "<ul> tag is used to create the unordered list items in an HTML document. By default, unordered list items will display in a bulleted format."
+            },
+            {
+                "question": "25. Which HTML element is used for abbreviation or acronym?",
+                "options": ["a) < abbr>", "b) < blockquote>", "c) < q>", "d) < em>"],
+                "answer": "a",
+                "explanation": "For using abbreviation or acronym <abbr> element is helpful. A title element is to be used with abbr."
+            },
+            {
+                "question": "26. Which of the following HTML tag is used to add a row in a table?",
+                "options": ["a) < th>", "b) < td>", "c) < tr>", "d) < tt>"],
+                "answer": "c",
+                "explanation": "In HTML, <tr> tag is used to create a row in the table."
+            },
+            {
+                "question": "27. What is the work of < address> element in HTML5?",
+                "options": ["a) contains IP address", "b) contains home address", "c) contains url", "d) contains contact details for author"],
+                "answer": "d",
+                "explanation": "The contact details for author of a page is specified by <address> attribute."
+            },
+            {
+                "question": "28. Which of the following tag is used to create a text area in HTML Form?",
+                "options": ["a) < textarea> < /textarea>", "b) < text>< /text>", "c) < input type=”text” />", "d) < input type=”textarea” />"],
+                "answer": "a",
+                "explanation": "The text area tag (<textarea>) is used in a form to declare a text area element."
+            },
+            {
+                "question": "29. To show deleted text, which HTML element is used?",
+                "options": ["a) < del>", "b) < em>", "c) < strong>", "d) < ins>"],
+                "answer": "a",
+                "explanation": "<del> element shows text that has been deleted from, usually it has a line through the content."
+            },
+            {
+                "question": "30. What is the correct syntax of web address?",
+                "options": ["a) port://domain.filenmae:path/scheme/prefix", "b) prefix://scheme.port:domain/filename/path", "c) path://prefix.port:domain/filename/scheme", "d) scheme://prefix.domain:port/path/filename"],
+                "answer": "d",
+                "explanation": "The correct syntax for a web address is scheme://prefix.domain:port/path/filename."
+            },
+            {
+                "question": "31. Which tag is used to create a dropdown in HTML Form?",
+                "options": ["a) < input>", "b) < select>", "c) < text>", "d) < textarea>"],
+                "answer": "b",
+                "explanation": "<select> element is used to create a drop-down list in HTML Forms."
+            },
+            {
+                "question": "32. Which tag is used to create a numbered list in HTML?",
+                "options": ["a) < ol>", "b) < ul>", "c) < li>", "d) < ll>"],
+                "answer": "a",
+                "explanation": "<ol> tag is used to create the numbered list or ordered list items in an HTML document."
+            },
+            {
+                "question": "33. How to create a checkbox in HTML Form?",
+                "options": ["a) < input type=”text”>", "b) < input type=”textarea”>", "c) < input type=”checkbox”>", "d) < input type=”button”>"],
+                "answer": "c",
+                "explanation": "< input type=”checkbox”> is used to create a checkbox in HTML Form."
+            },
+            {
+                "question": "34. How to insert Hyperlink in HTML Page?",
+                "options": [
+                    "a) < a href='https://www.sanfoundry.com/1000-html-questions-answers/'>HTML MCQ</a>",
+                    "b) < a target='https://www.sanfoundry.com/1000-html-questions-answers/' HTML Quiz />",
+                    "c) < a src='https://www.sanfoundry.com/1000-html-questions-answers/'>HTML Test</a>",
+                    "d) < a>https://www.sanfoundry.com/1000-html-questions-answers/</a>"
+                ],
+                "answer": "a",
+                "explanation": "An anchor tag (<a>) and href attribute are used to create a hyperlink in HTML."
+            },
+            {
+                "question": "35. Which of the following extension is used to save an HTML file?",
+                "options": ["a) .hl", "b) .h", "c) .htl", "d) .html"],
+                "answer": "d",
+                "explanation": ".html or .htm extensions are used to save the HTML file."
+            },
+            {
+                "question": "36. Which tag is used to create a blank line in HTML?",
+                "options": ["a) < b>", "b) < br>", "c) < em>", "d) < a>"],
+                "answer": "b",
+                "explanation": "<br> tag is used to create a blank line."
+            },
+            {
+                "question": "37. Which HTML tag is used to convert the plain text into italic format?",
+                "options": ["a) < b>", "b) < p>", "c) < i>", "d) < a>"],
+                "answer": "c",
+                "explanation": "<i> tag is used to convert the plain text into italic format."
+            },
+            {
+                "question": "38. What is the use of < hr/> tag in HTML?",
+                "options": ["a) For making content appearance italics", "b) To create vertical rule between sections", "c) To create a line break", "d) To create horizontal rule between sections"],
+                "answer": "d",
+                "explanation": "To create a break between themes you can add a horizontal rule between sections using <hr/> tag."
+            },
+            {
+                "question": "39. Which attribute is not essential under < iframe>?",
+                "options": ["a) frameborder", "b) width", "c) height", "d) src"],
+                "answer": "a",
+                "explanation": "Src, height, width attributes are essentially used inside of <iframe>. frameborder is not essential."
+            },
+            {
+                "question": "40. Which works similar to <b> element?",
+                "options": ["a) < blockquote>", "b) < strong>", "c) < em>", "d) < i>"],
+                "answer": "b",
+                "explanation": "The words are written inside <strong> can be said with strong emphasis. Browser shows contents written inside <strong> element in bold."
+            },
+            {
+                "question": "41. Which tag is used to underline the text in HTML?",
+                "options": ["a) < p>", "b) < u>", "c) < i>", "d) < ul>"],
+                "answer": "b",
+                "explanation": "<u> tag is used to display the underlined text."
+            },
+            {
+                "question": "42. Which attribute specifies a unique alphanumeric identifier to be associated with an element?",
+                "options": ["a) type", "b) article", "c) id", "d) class"],
+                "answer": "c",
+                "explanation": "The id attribute is most used to point to a style in a style sheet, and by JavaScript (via the HTML DOM) to manipulate the element with the specific id."
+            },
+            {
+                "question": "43. Which of the following is an HTML specification used to add more information to HTML tags?",
+                "options": ["a) Modifydata", "b) Minidata", "c) Macrodata", "d) Microdata"],
+                "answer": "d",
+                "explanation": "The Microdata spec provides a standardized syntax for additional semantic markup to your web pages."
+            },
+            {
+                "question": "44. Which HTML element is used for YouTube videos?",
+                "options": ["a) < samp>", "b) < small>", "c) < frame>", "d) < iframe>"],
+                "answer": "d",
+                "explanation": "<iframe> tag will be used for YouTube videos."
+            },
+            {
+                "question": "45. Which of the following HTML element is used for canvas graphics?",
+                "options": ["a) < css>", "b) < paint>", "c) < canvas>", "d) < graphic>"],
+                "answer": "c",
+                "explanation": "Element used for canvas graphics is <canvas>. The HTML canvas element is used to draw graphics, on the fly, via scripting (usually JavaScript)."
+            }
+          
+
+
+        ];
+
+        let userScore = 0;
+        let timeRemaining = 45 * 60; // 45 minutes in seconds
+
+        function loadQuestions() {
+            const container = document.getElementById("content");
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement("div");
+                questionDiv.className = "question";
+
+                const questionHTML = `
+                    <p><strong>${q.question}</strong></p>
+                    <ul>
+                        ${q.options.map((option, i) => `
+                            <li>
+                                <input type="checkbox" id="q${index}_option${i}" value="${String.fromCharCode(97 + i)}"> ${option}
+                            </li>`).join("")}
+                    </ul>
+                `;
+                questionDiv.innerHTML = questionHTML;
+                container.appendChild(questionDiv);
+            });
+        }
+        function submitAnswers() {
+            const studentName = document.getElementById("studentName").value.trim();
+
+            if (!studentName) {
+                alert("Please enter your name before submitting the test.");
+                return;
+            }
+
+            let allQuestionsAnswered = true;
+
+            questions.forEach((q, index) => {
+                let questionAnswered = false;
+
+                // Check if any checkbox is selected for this question
+                for (let i = 0; i < 4; i++) {
+                    const checkbox = document.getElementById(`q${index}_option${i}`);
+                    if (checkbox.checked) {
+                        questionAnswered = true;
+                        break;
+                    }
+                }
+
+                if (!questionAnswered) {
+                    allQuestionsAnswered = false;
+                }
+            });
+
+            if (!allQuestionsAnswered) {
+                alert("Please answer all the questions before submitting.");
+                return;
+            }
+
+            userScore = 0; // Reset score
+
+            questions.forEach((q, index) => {
+                let correctOption = q.answer;
+                let selectedOption = "";
+
+                // Check which checkbox is selected for this question
+                for (let i = 0; i < 4; i++) {
+                    const checkbox = document.getElementById(`q${index}_option${i}`);
+                    if (checkbox.checked) {
+                        selectedOption = checkbox.value;
+                    }
+                }
+
+                // Compare selected answer with the correct answer
+                if (selectedOption === correctOption) {
+                    userScore++;
+                }
+            });
+
+            // Show result in popup
+            const resultPopup = document.getElementById("resultPopup");
+            const resultMessage = document.getElementById("resultMessage");
+
+            // Calculate score percentage
+            const percentage = (userScore / questions.length) * 100;
+
+            if (percentage >= 80) {
+                resultMessage.innerHTML = `Congratulations "${studentName}!"<br>You have passed the test with ${percentage.toFixed(2)}%`;
+
+                // resultMessage.textContent = `Congratulations "${studentName}!" You have passed the test with ${percentage.toFixed(2)}%`;
+            } else {
+                resultMessage.innerHTML = `Try Again, "${studentName}!"<br>You scored ${percentage.toFixed(2)}%!<br> Passing Marks: 80% `;
+
+                // resultMessage.textContent = `Try Again, "${studentName}!" You scored ${percentage.toFixed(2)}% ! Passing Marks :80% `;
+            }
+
+            // Display the result popup
+            resultPopup.style.display = "block";
+            document.getElementById("score").textContent = `Your score: ${userScore}`;
+        }
+        
+    
+
+        async function downloadFile() {
+            const studentName = document.getElementById("studentName").value.trim();
+            if (!studentName) {
+                alert("Please enter your name before downloading the file.");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            let y = 10;
+            doc.text(`Student Name: ${studentName}`, 10, y);
+            y += 10;
+            questions.forEach((q, index) => {
+                let questionText = `${q.question}`;
+                let optionsText = `Options:\n${q.options.join("\n")}`;
+                let answerText = `Answer: ${q.answer}`;
+                let explanationText = `Explanation: ${q.explanation}\n\n`;
+                doc.setTextColor(255, 0, 0);  // Red for question
+                doc.text(questionText, 10, y, { maxWidth: 190 });
+                y += 12;
+
+                doc.setTextColor(0, 0, 255);  // Blue for options
+                doc.text(optionsText, 10, y, { maxWidth: 190 });
+                y += 12 * q.options.length;
+
+                doc.setTextColor(0, 128, 0);  // Green for answer
+                doc.text(answerText, 10, y, { maxWidth: 190 });
+                y += 10;
+
+
+                doc.setTextColor(255, 204, 0);  // Yellow for explanation
+                doc.text(explanationText, 10, y, { maxWidth: 190 });
+                y += 25;
+
+                if (y > 270) {
+                    doc.addPage();
+                    y = 10;
+                }
+            });
+            doc.save(`${studentName}_questions_and_answers.pdf`);
+        }
+
+                
+
+        function updateTimer() {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! The test will be submitted automatically.");
+                submitAnswers();
+            } else {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById("timer").textContent = `Time Left: ${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+            }
+        }
+
+        // Start the timer
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Load questions when the page is ready
+        document.addEventListener("DOMContentLoaded", loadQuestions);
+
+
+    </script>
+
+
+</body>
+
+</html>

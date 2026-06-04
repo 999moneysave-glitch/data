@@ -1,0 +1,1665 @@
+/* < !-- Custom CSS --> */
+
+@font-face {
+    font-family: Dilip;
+    src: url(font-face/Lato-Bold.ttf);
+    /* We can keep only this font in the file under font-face because we have used it and can remove the remaining if we don't want to use them in future
+      */
+}
+
+html {
+    overflow-x: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Dilip;
+
+}
+
+/* hamburger styling */
+
+.navbar-toggler-icon {
+    display: none;
+}
+
+/* General styling for all bars */
+.spinner-bar {
+    display: block;
+    height: 2px;
+    background-color: #333;
+    /* You can change this color as needed */
+    margin: 4px 0;
+    /* Adds space between the bars */
+}
+
+/* Individual widths for each bar */
+
+
+.spinner-bar.top,
+.spinner-bar.middle,
+.spinner-bar.bottom {
+    background: black;
+    width: 13px;
+    height: 3px;
+    display: block;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+
+.spinner-bar.top {
+    margin-left: 12px;
+}
+
+.spinner-bar.middle {
+    background-color: #a03bd3;
+    width: 20px;
+    margin-left: 5px;
+    margin-top: 5px;
+}
+
+.spinner-bar.bottom {
+    width: 25px;
+    height: 3px;
+    margin-top: 5px;
+}
+
+.ax {
+    display: none;
+}
+
+.ax.rotateX {
+    display: block;
+    font-size: 20px;
+    color: #a03bd3;
+    animation: slide-inX 0.3s ease-in-out;
+}
+
+@keyframes slide-inX {
+    0% {
+        transform: rotate(0);
+    }
+
+    100% {
+        transform: rotate(360deg);
+
+    }
+}
+
+.spinner-bar.top.toggleTop {
+    display: none;
+}
+
+.spinner-bar.middle.toggleMdl {
+    display: none;
+}
+
+.spinner-bar.bottom.toggleBtm {
+    display: none;
+}
+
+/* hamburger styling end */
+
+.bg-primary,
+.btn-primary {
+    background-color: #a03bd3 !important;
+    border: 2px solid black !important;
+    color: black !important;
+    border-radius: 20px;
+}
+
+
+
+.text-primary {
+    color: #b934fd !important;
+    font-weight: bold;
+}
+
+.glow-effect {
+    text-shadow: 0 0 5px white, 0 0 10px white, 0 0 15px white, 0 0 20px white;
+}
+
+.testimonial-carousel .owl-dot.active {
+    background-color: #b934fd !important;
+    opacity: 0.5;
+}
+
+a {
+    /* list-style: none; */
+    text-decoration: none;
+    color: rgb(108, 117, 125);
+}
+
+
+.section-title {
+    position: relative;
+    display: inline-block;
+
+}
+
+
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: calc(50% + 1.5px);
+    transform: translateY(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: #b934fd !important;
+    opacity: 0.5;
+
+}
+
+.section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(50% + 1.5px);
+    transform: translateY(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: #b934fd !important;
+    opacity: 0.5;
+
+
+}
+
+
+.section-title-right {
+    position: relative;
+    display: inline-block;
+
+}
+
+
+.section-title-right::after {
+    content: "";
+    position: absolute;
+    right: -55px;
+    top: calc(50% + 1.5px);
+    transform: translateY(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: #b934fd !important;
+    opacity: 0.5;
+}
+
+h2,
+.h2 {
+
+    font-size: 1.5rem !important;
+
+}
+
+h3,
+.h3 {
+
+    font-size: 1.3rem !important;
+
+}
+
+.bg-custom {
+    background-color: #00224a;
+}
+
+
+@media screen and (min-width:991px) {
+
+    .col-6 img {
+        background-color: beige;
+    }
+
+
+}
+
+
+
+@media screen and (max-width:767px) {
+
+    .bg-custom {
+        background-color: transparent;
+    }
+
+    .bg-custom img {
+        display: none;
+    }
+
+
+
+
+}
+
+
+.card-text,
+.card-title {
+    text-align: center;
+    text-align-last: center;
+}
+
+/* Custom Styles */
+
+
+.nav-link {
+    margin: 0 15px;
+    /* Space between menu items */
+}
+
+.navbar {
+    padding: 10px 20px;
+    /* Padding for the navbar */
+}
+
+/* Custom style for active link */
+
+/* Style the main navbar items */
+.navbar-nav .nav-link {
+    display: inline-block;
+    padding: 6px 16px;
+    min-width: 150px;
+    text-align: center;
+    background-color: rgb(221, 229, 229);
+    text-transform: capitalize;
+    /* border: none; */
+}
+
+/* Dropdown menu items */
+.dropdown-menu {
+    font-size: 10px;
+    font-weight: bold;
+
+}
+
+.dropdown-menu .nav-link:hover {
+    transform: scale(1.5);
+
+}
+
+
+.nav-link.active {
+    background-color: #a03bd3;
+    border-radius: 5px;
+}
+
+/* Optional: Hover effect */
+.nav-link:hover {
+    background-color: rgba(255, 0, 0, 0.7);
+    /* Slightly transparent red on hover */
+    color: white;
+}
+
+
+
+
+
+
+
+@media screen and (max-width:1200px) {
+    button {
+        margin-left: auto;
+    }
+
+    .m-auto {
+        width: fit-content !important;
+    }
+
+    .test {
+        margin: auto;
+    }
+
+    .navbar-nav,
+    .nav-link {
+        text-align: center;
+        display: inline-block;
+        width: 100%;
+        margin-top: 10px;
+        margin-left: 0 !important;
+
+    }
+
+    .bg-primary,
+    .btn-primary {
+        padding: 5px 8px !important;
+    }
+
+
+}
+
+
+@media screen and (max-width:576px) {
+
+
+    .container-fluid {
+        padding: 0;
+    }
+
+}
+
+
+
+/* heading */
+
+h1 {
+    text-align: center;
+    text-align-last: center;
+    font-size: 1.7rem !important;
+    text-transform: none;
+    margin-bottom: 0 !important;
+    font-family: Dilip;
+}
+
+.text-align-last-center {
+    text-align-last: center !important;
+}
+
+a[title] {
+    text-decoration: underline !important;
+    color: yellow !important;
+}
+
+.bg-danger {
+    background: linear-gradient(45deg, #bb33ff, black);
+    background-color: rgba(0, 0, 0, 0);
+    background-size: 300% 300%;
+    inquiry-formation: color 12s ease-in-out infinite;
+    z-index: 999;
+    position: sticky;
+    top: 0px;
+}
+
+img[alt="about_logo1"],
+.box-shadow {
+    padding: 6px;
+    box-shadow: 5px 10px 8px #888888;
+
+}
+
+.shadow-sm {
+    padding: 6px;
+    box-shadow: 5px 10px 8px #888888 !important;
+}
+
+@media screen and (max-width:1200px) {
+    .bg-light {
+
+        text-align-last: center !important;
+    }
+
+    img[alt="about_logo1"],
+    .box-shadow {
+        padding: 6px;
+        box-shadow: 5px 10px 8px #888888;
+
+    }
+}
+
+h1 {
+    color: white !important;
+    text-align: justify;
+    text-align-last: center;
+    font-size: 1.7rem !important;
+    text-transform: none;
+    margin-bottom: 0 !important;
+    padding: 0 2.5rem;
+
+}
+
+@media screen and (max-width:976px) {
+
+    h1 {
+
+        font-size: 1.5rem !important;
+
+    }
+
+}
+
+@media screen and (max-width:768px) {
+
+    h1 {
+
+        font-size: 1.3rem !important;
+    }
+
+    h3 {
+
+        font-size: 1.1rem !important;
+    }
+
+}
+
+@media screen and (min-width:576px) and (max-width:767px) {
+    .style-at-768 {
+        font-size: 12px !important;
+        margin: auto !important;
+    }
+
+    strong {
+        font-size: 13px !important;
+    }
+
+
+    .card-text {
+        font-size: 13px !important;
+
+    }
+
+    h4 {
+        font-size: 1.1rem !important;
+    }
+
+    .custom-fs-6 {
+        font-size: small !important;
+    }
+
+    .border-end {
+        border-right: none !important;
+    }
+
+
+    .card-img-top {
+        width: 50% !important;
+        margin: auto;
+        margin-top: 9px;
+    }
+
+
+}
+
+@media screen and (min-width:100px) and (max-width:575px) {
+
+    .navbar-nav .nav-link {
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    .nav-item:nth-child(1) {
+        margin-top: -10px;
+
+    }
+
+    h1,
+    .h1 {
+        font-size: 0.9rem !important;
+        padding: 0 0.5rem;
+
+    }
+
+
+    h2,
+    .h2 {
+
+        font-size: 1rem !important;
+        /*margin-top: -39px !important;*/
+        text-align: center;
+        text-align-last: center;
+
+    }
+
+    .caption p {
+        font-size: 13px !important;
+        margin: 5px 0 17px !important;
+    }
+
+
+    img[src="img/edu.png"],
+    img[src="img/web_creater.png"],
+    img[src="img/course.png"] {
+        width: 50% !important;
+        border: none;
+        padding: 0 !important;
+        box-shadow: 5px 10px 8px #888888;
+        display: block !important;
+        margin: 0 auto !important;
+
+    }
+
+    img[alt='website-builder'] {
+        width: 100% !important;
+
+
+    }
+
+    .hell {
+        border: 2px solid red !important;
+    }
+
+    .indicator div {
+        width: 21px !important;
+        height: 21px !important;
+    }
+
+
+    a[title] {
+
+        text-underline-offset: 4px !important;
+        text-decoration: underline dotted yellow 1px !important;
+    }
+
+    .bg-animated {
+        z-index: 0;
+        position: static;
+        top: -45px;
+    }
+
+
+
+    .caption a {
+        margin-bottom: 0 !important;
+    }
+
+    h4 {
+        font-size: 1rem !important;
+        padding: 0;
+    }
+
+
+    i {
+        font-size: 0.7rem !important;
+
+    }
+
+    .text-primary {
+        font-size: 14px !important;
+
+
+    }
+
+    bg-primary,
+    .btn-primary {
+        padding: 4px 8px !important;
+        font-size: 12px;
+
+
+    }
+
+
+}
+
+
+@media screen and (max-width:430px) {
+    .navbar-brand img {
+        width: 165px;
+    }
+
+    .navbar-toggler {
+        padding: 5px !important;
+    }
+
+    .navbar-toggler:focus {
+        outline: 0;
+        box-shadow: none !important;
+    }
+
+    .text-white p {
+        font-size: 14px;
+        /* color: black; */
+    }
+
+    .fs-h5 {
+        font-size: 16px;
+    }
+}
+
+
+
+/* custom styling for row to give 100% width when screen size is 400px */
+
+@media (max-width: 400px) {
+    .col-100-on-400px {
+        width: 100% !important;
+        margin-top: 20px;
+
+    }
+
+    .col-100-on-400px img {
+        width: 40% !important;
+        margin: auto;
+
+    }
+
+    .bg-danger {
+
+        position: static;
+        top: 0px;
+    }
+
+
+
+
+}
+
+.col-100-on-400px:hover {
+    padding: 10px;
+    box-shadow: 0px 0px 8px #888888;
+    transform: translateY(-10px);
+    cursor: pointer;
+    transition: all 0.5s;
+    border-radius: 10px;
+}
+
+
+
+
+
+
+@media screen and (max-width:315px) {
+    h1 {
+        font-size: 0.8rem !important;
+        padding: 0 1rem;
+
+    }
+
+
+}
+
+
+/* form styling */
+
+.custom-select {
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    color: rgb(106, 116, 126);
+    padding: 10px;
+
+
+}
+
+
+/* Styling for the first option (placeholder) to match the other options */
+.custom-select option:first-child {
+    color: rgb(106, 116, 126);
+
+}
+
+.custom-select option {
+    color: rgb(106, 116, 126);
+    /* background-color: red; */
+    text-transform: capitalize;
+
+}
+
+.form-control::placeholder {
+    color: rgb(106, 116, 126);
+}
+
+.form-control,
+.custom-select {
+    height: 40px;
+    /* Fixed height for consistency */
+    font-size: 16px;
+    /* Consistent font size */
+}
+
+.btn-block {
+    height: 40px;
+    /* Same height as input/select */
+}
+
+
+/* animated background */
+
+@keyframes color {
+    0% {
+        background-position: 0 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0 50%;
+    }
+}
+
+
+
+.bg-animated {
+    background: linear-gradient(45deg, red, green, yellow, brown, pink, blue, green);
+    background-color: rgba(0, 0, 0, 0);
+    background-size: auto;
+    background-size: 300% 300%;
+    animation: color 12s ease-in-out infinite;
+}
+
+.bg-animated:hover {
+    background: linear-gradient(red, green, yellow, brown, pink, blue, green);
+    background-color: rgba(0, 0, 0, 0);
+    background-size: auto;
+    background-size: 300% 300%;
+    animation: color 12s ease-in-out infinite;
+}
+
+
+
+
+
+
+.container .box {
+    height: 300px;
+    background: #000;
+    transition: ease-in-out 8s;
+    background-position: top;
+    box-sizing: border-box;
+
+}
+
+
+.container .box:hover {
+    background-position: bottom;
+
+}
+
+
+.container .box1 {
+
+    background: url('https://999moneysave.com/template/image/portfolio1.jpg');
+    background-size: cover;
+
+}
+
+
+.container .box2 {
+
+    background: url('https://999moneysave.com/template/image/restro.jpg');
+    background-size: cover;
+
+}
+
+
+.container .box3 {
+    background: url('https://999moneysave.com/template/image/spa2.jpg');
+    background-size: cover;
+
+}
+
+.container .box4 {
+
+    background: url('https://999moneysave.com/template/image/cw.jpg');
+    background-size: cover;
+
+}
+
+.container .box5 {
+
+    background: url('https://999moneysave.com/template/image/portfolio2.jpg');
+    background-size: cover;
+
+}
+
+.container .box6 {
+
+    background: url('https://999moneysave.com/template/image/ecommerce1.jpg');
+    background-size: cover;
+
+}
+
+.container .box7 {
+
+    background: url('https://999moneysave.com/template/image/ecommerce2.jpg');
+    background-size: cover;
+
+}
+
+
+.container .box8 {
+
+    background: url('https://999moneysave.com/template/image/cw.jpg');
+    background-size: cover;
+
+}
+
+
+.container .box9 {
+
+    background: url('https://999moneysave.com/template/image/cw2.jpg');
+    background-size: cover;
+
+}
+
+
+
+.container .box10 {
+    background: url("https://999moneysave.com/template/image/spa1.jpg");
+    background-size: cover;
+
+}
+
+
+.container .box11 {
+
+    background: url('https://999moneysave.com/template/image/smallWeb.jpg');
+    background-size: cover;
+
+}
+
+.container .box12 {
+    background: url("https://999moneysave.com/template/image/news2.jpg");
+    background-size: cover;
+
+}
+
+.container .box13 {
+    background: url("https://999moneysave.com/template/image/news1.jpg");
+    background-size: cover;
+
+}
+
+
+.container .box14 {
+
+    background: url('https://999moneysave.com/template/image/restaurant1.jpg');
+    background-size: cover;
+
+}
+
+.container .box15 {
+    background: url("https://999moneysave.com/template/image/it_business.jpg");
+    background-size: cover;
+
+}
+
+.container .box16 {
+    background: url("https://999moneysave.com/template/image/vehicle.jpg");
+    background-size: cover;
+
+}
+
+
+.container .box17 {
+    background: url("https://999moneysave.com/template/image/transport.jpg");
+    background-size: cover;
+
+}
+
+
+.container .box18 {
+    background: url("./img/wordpress.png");
+    background-size: cover;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* About page styling */
+
+
+/* Custom styles */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://source.unsplash.com/1600x900/?education') no-repeat center center;
+    background-size: cover;
+    color: #fff;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.content-section {
+    padding: 2rem 0;
+}
+
+.price {
+    font-size: 1.5rem;
+    color: #007bff;
+    font-weight: bold;
+
+}
+
+/* web-development course styling */
+
+@keyframes moveUpDown {
+
+    0%,
+    100% {
+        transform: translateY(10px);
+    }
+
+    50% {
+        transform: translateY(-0px);
+    }
+}
+
+.downarrow {
+    font-size: 15px;
+    display: inline-block;
+    animation: moveUpDown 1s infinite ease-in-out;
+    cursor: pointer;
+}
+
+
+/* Create the pseudo-element that appears on hover */
+.icon-item:hover::after {
+    display: block;
+    position: absolute;
+    top: 100%;
+    /* Position it below the icon and label */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f8f9fa;
+    color: #000;
+    padding: 2px 4px;
+    /* Padding to add some space around the text */
+    border-radius: 5px;
+    text-align: center;
+    font-size: 10px;
+    z-index: 10;
+    white-space: nowrap;
+    width: auto;
+    /* Make width auto so it fits the content */
+}
+
+.icon-item:hover::after {
+    content: "Get Syllabus";
+    font-size: 10px;
+}
+
+
+/* Admission section styling */
+
+.text-justify {
+    text-align: justify;
+}
+
+
+@media screen and (max-width:1200px) {
+
+    .marginRight {
+        margin-right: 30% !important;
+    }
+}
+
+
+/* Admission filter styling */
+
+
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.filter-buttons {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.filter-buttons button {
+    margin: 5px;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+}
+
+#university-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    /* Add some space between cards */
+}
+
+.university-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Ensures spacing between content */
+    align-items: center;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    height: 100%;
+    /* Let cards expand to fill available space */
+    min-height: 300px;
+    /* Set a minimum height for all cards */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.university-card img {
+    width: 100%;
+    /* Ensures all images are responsive */
+    height: auto;
+    border-radius: 4px;
+    max-height: 150px;
+    /* Maintain uniformity for images */
+    object-fit: cover;
+}
+
+.university-card h5 {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: black;
+}
+
+.university-card p {
+    margin: 0.25rem 0;
+}
+
+/* marquee */
+
+/* Wrapper for the marquee effect */
+.marquee {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+
+}
+
+/* Animated text (bouncing right to left) */
+.marquee-text {
+    display: inline-block;
+    position: absolute;
+    animation: bounce-right-left 15s ease-in-out infinite;
+    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #dc3545;
+    text-shadow: 2px 2px 4px rgba(124, 6, 243, 0.3);
+}
+
+.marquee-text:hover {
+    animation: none;
+    text-align: center;
+}
+
+@keyframes bounce-right-left {
+    0% {
+        transform: translateX(100%);
+    }
+
+    25% {
+        transform: translateX(50%);
+    }
+
+    50% {
+        transform: translateX(0%);
+    }
+
+    75% {
+        transform: translateX(-40%);
+    }
+
+    85% {
+        transform: translateX(-70%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+
+/* fixed whatsapp icon */
+
+/* Fixed vertical icons container */
+.fixed-icons {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    /* Adjust this for horizontal placement */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Space between icons */
+    z-index: 1000;
+    animation: action 1s infinite alternate;
+
+}
+
+@media screen and (max-width:576px) {
+
+    .fixed-icons {
+        bottom: 60px;
+
+    }
+}
+
+
+/* Styling for individual icons */
+.fixed-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: #25d366;
+    /* WhatsApp green color */
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fixed-icons a.mobile {
+    background-color: #007bff;
+    /* Mobile blue color */
+}
+
+/* Hover effect */
+.fixed-icons a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive design: smaller icons for small screens */
+@media (max-width: 576px) {
+    .fixed-icons a {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .fixed-icons {
+        right: 21px;
+        /* Adjust this for horizontal placement */
+        gap: 10px;
+        /* Space between icons */
+    }
+}
+
+
+/* Web builder css */
+
+.filter-buttons .active {
+    background-color: #007bff !important;
+    color: #fff !important;
+}
+
+/* Base state */
+.col {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Hidden state */
+.col.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    /* Move it downward during hide */
+    pointer-events: none;
+    /* Prevent interaction during fade-out */
+}
+
+
+
+/* back to top styling */
+
+#scrollToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    animation: action 1s infinite alternate;
+
+}
+
+#scrollToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scrollToTop:hover {
+    background-color: #00b330;
+}
+
+
+@media screen and (max-width:576px) {
+    #scrollToTop {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+@keyframes action {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-15px);
+    }
+}
+
+
+@media screen and (max-width:576px) {
+
+    .m-auto-sm {
+        width: 100% !important;
+        margin: 0 auto;
+        display: block;
+    }
+}
+
+
+/* why choose us section css */
+/* Card */
+/* Card */
+.hover-card {
+    position: relative;
+    min-height: 400px;
+    /* increased height */
+    border-radius: 20px;
+    overflow: hidden;
+    background: #111;
+    /* dark base for contrast */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Image - NO CROP */
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* 🔥 NO CROPPING */
+    background: #111;
+    /* fills empty space nicely */
+    transition: 0.4s;
+}
+
+/* Overlay */
+/* Default hidden */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    /* 🔥 no blur */
+    opacity: 0;
+    transition: 0.4s;
+}
+
+/* Desktop hover */
+.hover-card:hover .card-overlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    /* only desktop blur */
+}
+
+/* Mobile fix */
+@media (max-width: 768px) {
+
+    .card-overlay {
+        opacity: 0 !important;
+        /* 🔥 hidden by default */
+        background: transparent !important;
+    }
+
+    .hover-card.active .card-overlay {
+        opacity: 1 !important;
+        /* 🔥 show on click */
+    }
+}
+
+/* why choose us section css ends */
+
+
+
+
+/* carasoul section css */
+/* 🌌 BACKGROUND */
+.galaxy-bg {
+    min-height: 80vh;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 30%, #1a2a6c, #0f2027, #000);
+    z-index: 0 !important;
+}
+
+.galaxy-bg::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: starsMove 60s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-500px, -500px);
+    }
+}
+
+/* 🔥 TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* 🌌 HEADING */
+.hero-heading {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   🎬 SLIDER FIXED VERSION
+========================= */
+
+/* CONTAINER */
+
+/* SLIDER CONTAINER */
+.slider-container {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+/* TRACK */
+.slider-track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* SLIDE */
+.slide {
+    min-width: 100%;
+    /* 🔥 important */
+    flex-shrink: 0;
+    /* 🔥 critical */
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 20px;
+
+    transform: scale(0.9);
+    opacity: 0.6;
+    transition: all 0.4s ease;
+}
+
+/* ACTIVE */
+.slide.active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* 🧠 CONTENT */
+.content {
+    flex: 1;
+    color: white;
+}
+
+/* 🖼 IMAGE */
+.image {
+    flex: 1;
+    text-align: end;
+}
+
+.image img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 25px;
+    border: 2px solid yellow;
+    padding: 5px;
+}
+
+
+
+/* 💬 BUTTON */
+.whatsapp-btn {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+/* 🎮 CONTROLS */
+.slider-controls {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* 🔥 Burning Glow */
+.limited-seat {
+    position: relative;
+    font-weight: bold;
+    animation: fireGlow 1s infinite alternate, floatMove 3s ease-in-out infinite;
+}
+
+/* 🔥 Glow effect */
+@keyframes fireGlow {
+    0% {
+        box-shadow: 0 0 5px #ff0000, 0 0 10px #ff4500;
+        transform: scale(1);
+    }
+
+    100% {
+        box-shadow: 0 0 20px #ff0000, 0 0 30px #ff9900;
+        transform: scale(1.05);
+    }
+}
+
+/* 👈 Slight floating left-right */
+@keyframes floatMove {
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ⭐ PROOF */
+.student-proof {
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+}
+
+/* 📱 MOBILE */
+@media(max-width:768px) {
+    .slide {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* carasoul section css ends */
+
+
+/* space background css */
+
+/* 🌌 PREMIUM SPACE BACKGROUND */
+.space-bg {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 30% 20%, #1a2a6c, #0f2027, #000);
+    border-radius: 20px;
+}
+
+/* ✨ MOVING STARS */
+.space-bg::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: starsMove 80s linear infinite;
+    opacity: 0.4;
+}
+
+/* 🌠 GLOW EFFECT */
+.space-bg::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.1), transparent 60%);
+}
+
+/* ⭐ ANIMATION */
+@keyframes starsMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-600px, -600px);
+    }
+}
+
+/* 🧠 TEXT VISIBILITY */
+.space-bg * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 💎 GLASS EFFECT FORM */
+.card {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ✨ FORM HEADER GLOW */
+.card-header {
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    border-radius: 15px 15px 0 0;
+}
+
+/* INPUT STYLING */
+.form-control,
+.custom-select {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-control::placeholder {
+    color: #ddd;
+}
+
+/* BUTTON */
+.btn-secondary {
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.05);
+}
+
+
+/* 📱 MOBILE */
+@media(max-width:768px) {
+    .space-bg {
+        border-radius: 10px;
+    }
+}
+
+
+
+
+/* about us css code or we offer */
+
+.hover-word {
+    font-size: clamp(18px, 2.5vw, 28px);
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* Link Styling */
+.link-highlight {
+    position: relative;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Underline Animation */
+.link-highlight::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 2px;
+    background: #fff;
+    transition: width 0.3s ease;
+}
+
+.link-highlight:hover::after {
+    width: 100%;
+}
+
+/* Slight Glow on Hover */
+.link-highlight:hover {
+    color: #ffeaea;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.custom-color{
+    background-color: #161616 !important;
+}

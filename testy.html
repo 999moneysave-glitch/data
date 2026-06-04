@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interview Preparation Guide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body { background: #f5f7fb; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .accordion-button { font-weight: 600; }
+        .accordion-button:not(.collapsed) { background-color: #e9f2ff; color: #0d6efd; }
+        
+        /* Explanation style */
+        .how-where {
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+            display: block;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            border-left: 2px solid #0d6efd;
+        }
+        
+        b { color: #333; }
+        .container { max-width: 900px; }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <div class="mb-4">
+            <input type="text" id="accordionSearch" class="form-control form-control-lg"
+                placeholder="Search Topics..." oninput="liveSearchAccordion()" />
+        </div>
+
+        <h2 class="text-center mb-4">IT Support Interview Guide</h2>
+
+        <div class="accordion" id="interviewAccordion">
+            <!-- Questions Will Load Here -->
+        </div>
+    </div>
+
+    <!-- Modal for other simple issues -->
+    <div class="modal fade" id="issueModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="issueTitle">Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="issueContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [{
+            question: "1. Tell me about yourself and your VPN experience.",
+            answer: `
+                <b>VPN Connectivity Issue - Full Case Study:</b><br><br>
+                
+                <b>What I Checked (Process):</b><br>
+                
+                • <b>Internet Connection:</b> <span class="how-where">Check via System Tray (Network icon) or run 'ping google.com -t' in CMD to see if packets are dropping.</span>
+                
+                • <b>VPN Credentials:</b> <span class="how-where">Check Active Directory (AD) to see if the user account is locked or if the password expired. Verify they are using the correct domain format (e.g., domain\\username).</span>
+                
+                • <b>VPN Application Status:</b> <span class="how-where">Check Task Manager to see if the process (like Cisco AnyConnect) is running. Look for the icon in the Hidden Icons arrow (bottom right) to see if it's 'Connecting' or 'Disconnected'.</span>
+                
+                • <b>Server Connectivity:</b> <span class="how-where">Check if the VPN Gateway URL is reachable via browser or ping. If multiple users have the same issue, it's a server-side problem.</span>
+                
+                <br><b>How I Fixed It (Resolution):</b><br>
+                
+                • <b>System Restart:</b> <span class="how-where">Clears temporary network glitches and refreshes the VPN adapter.</span>
+                
+                • <b>Reset VPN Password:</b> <span class="how-where">Go to Active Directory, right-click user, and select 'Reset Password'. Check 'Unlock Account' if needed.</span>
+                
+                • <b>Reconfigured Settings:</b> <span class="how-where">Go to VPN App settings, delete the old server address, and re-enter the correct Gateway URL (e.g., vpn.company.com).</span>
+                
+                • <b>Reinstalled VPN Client:</b> <span class="how-where">Go to Control Panel > Programs and Features, uninstall the app, and install a fresh copy from the IT Software portal.</span>
+                
+                • <b>Escalation:</b> <span class="how-where">If everything on the user's side is fine, I raise a high-priority ticket to the Network/Infrastructure team for server-side investigation.</span>
+            `
+        }];
+
+        const accordion = document.getElementById("interviewAccordion");
+        questions.forEach((item, index) => {
+            accordion.insertAdjacentHTML("beforeend", `
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a${index}">
+                        ${item.question}
+                    </button>
+                </h2>
+                <div id="a${index}" class="accordion-collapse collapse">
+                    <div class="accordion-body">${item.answer}</div>
+                </div>
+            </div>
+            `);
+        });
+
+        function liveSearchAccordion() {
+            const input = document.getElementById("accordionSearch").value.toLowerCase();
+            const items = document.querySelectorAll(".accordion-item");
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(input) ? "" : "none";
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* custom styling for row to give 100% width when screen size is 400px */
+
+@media (max-width: 400px) {
+    .col-100-on-400px {
+        width: 100% !important;
+    }
+}

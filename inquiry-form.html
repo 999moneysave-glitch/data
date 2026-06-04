@@ -1,0 +1,66 @@
+<div class="container-fluid py-0 py-md-5" id="inquiry-form">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-md-7 mb-5 mb-lg-0">
+        <p class="section-title-right mb-5 mb-sm-4">
+          <span id="text1" class="fade-in fade-in-1">Book A Seat</span>
+        </p>
+        <h2 class="mb-4 h2 bg-animated text-white p-2 text-center text-align-last-center">
+          Book a Seat for Your Bright Future.
+        </h2>
+        <p>The sooner you book, the more you save.</p>
+        <ul class="list-inline m-0">
+          <li class="py-2"><i class="fa fa-check text-success mr-3"></i>If you are looking for a job in IT, BPO, or KPO, enroll now.</li>
+          <li class="py-2"><i class="fa fa-check text-success mr-3"></i>Reach us if you want to get
+            admission for further studies without attending the classes.</li>
+          <li class="py-2"><i class="fa fa-check text-success mr-3"></i>Reach us if you want to get your
+            website ready for your business.</li>
+        </ul>
+      </div>
+
+      <div class="col-md-5 box-shadow">
+        <div class="card border-0 mx-1 mx-sm-0">
+          <div class="card-header text-center p-4 bg-animated">
+            <h2 class="text-white m-0">Book A Seat</h2>
+          </div>
+          <div class="card-body rounded-bottom p-3 p-sm-5 bg-animated">
+            <form name="myform" onsubmit="return validateForm1()" action="https://formspree.io/f/xdovbaer" method="POST">
+              <div class="form-group">
+                <input type="text" name="name" class="form-control p-2 name1" placeholder="Your Name" autocomplete="off" />
+              </div>
+              <div class="form-group mt-2">
+                <input type="email" name="email" class="form-control p-2 email1" placeholder="Your Email" autocomplete="off" />
+              </div>
+              <div class="form-group mt-2">
+                <input type="tel" name="tel" class="form-control p-2 phone1" placeholder="Your Phone" autocomplete="off" required />
+              </div>
+              <div class="form-group mt-2">
+                <select class="custom-select border-0 py-2 m-0 class1 col-12" name="interest" required>
+                  <option value="" disabled selected hidden>You are interested in</option>
+                  <option value="Web Development Course">Web Development Course</option>
+                  <option value="Front-End Development Course">Front-End Development Course</option>
+                  <option value="Back-End Development Course">Back-End Development Course</option>
+                  <option value="Full-Stack Development Course">Full-Stack Development Course</option>
+                  <option value="MNC Job (BPO/KPO)">MNC Job (BPO/KPO)</option>
+                  <option value="IT Job">IT Job</option>
+                  <option value="Digital Marketing Course">Digital Marketing Course</option>
+                  <option value="Admission in (Engineering/MBA/Others)">Admission in (Engineering/MBA/Others)</option>
+                  <option value="Website for your business">Website for your business</option>
+                  <option value="Teaching Job">Teaching Job</option>
+                  <option value="DCA/ADCA">DCA/ADCA</option>
+                  <option value="Spoken English">Spoken English</option>
+                  <option value="Artificial Intelligence">AI – Artificial Intelligence</option>
+                  <option value="Any Other">Any Other</option>
+                </select>
+              </div>
+              <div class="mt-2">
+                <button class="btn btn-secondary btn-block border-0 py-2 btn1 col-12" type="submit">Book Now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

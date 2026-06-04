@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <style>
+        .answer {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        /* Style for the result popup */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            display: none;
+        }
+
+        .popup h2,
+        .name-section,
+        .timer {
+            background: linear-gradient(45deg, red, green, yellow, brown, pink, blue, green);
+            background-color: rgba(0, 0, 0, 0);
+            background-size: auto;
+            background-size: 300% 300%;
+            animation: color 12s ease-in-out infinite;
+            text-align: center;
+            color: white;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        .popup button,
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bolder;
+            margin-top: 20px;
+        }
+
+        .popup button:hover {
+            background-color: #45a049;
+        }
+
+        .timer {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #f3f3f3;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .name-section {
+            background-color: #f3f3f3;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+
+        #score {
+            visibility: hidden;
+        }
+
+
+
+
+
+
+
+        @keyframes color {
+            0% {
+                background-position: 0 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0 50%;
+            }
+        }
+
+        @media screen and (max-width:500px) {
+            .timer {
+                font-size: 15px;
+                padding: 2px;
+            }
+
+            .name-section h1 {
+                font-size: 20px;
+                margin-top: 25px;
+            }
+
+            .name-section p {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="timer" id="timer">Time Left: 2:00</div>
+    <div class="name-section">
+        <h1>HTML TEST</h1>
+        <P>Answer all the questions within the given time</P>
+        <label for="studentName" style="margin-bottom: 20px; display: inline-block;">Name:</label>
+        <input type="text" id="studentName" placeholder="Enter Your name">
+    </div>
+
+
+    <div id="content"></div>
+    <button onclick="submitAnswers()">Submit Answers</button>
+
+    <!-- Result Popup -->
+    <div id="resultPopup" class="popup">
+        <h2 id="resultMessage"></h2>
+        <button onclick="downloadFile()">Download Questions and Answers</button>
+    </div>
+
+    <p id="score">Your score: 0</p>
+
+    <script>
+
+        const questions = [
+            {
+                question: "1) Who developed the bootstrap?",
+                options: [
+                    "a) James Gosling",
+                    "b) Mark Jukervich",
+                    "c) Dennis Ritchie",
+                    "d) Mark Otto and Jacob Thornton"
+                ],
+                answer: "d",
+                explanation: "Mark Otto and Jacob Thornton developed bootstrap at Twitter. It was released as an open-source product in August 2011 on GitHub."
+            },
+            {
+                question: "2) Is Bootstrap3 mobile-first?",
+                options: [
+                    "a) True",
+                    "b) False",
+                    "c) Can't say",
+                    "d) May be"
+                ],
+                answer: "a",
+                explanation: "Bootstrap 3 is the most stable version of Bootstrap, and it is still supported by the team for critical bugfixes and documentation changes. Bootstrap is more than efficient to create a responsive and mobile-first website."
+            },
+            {
+                question: "3) Which of the following class in Bootstrap is used to provide a responsive fixed width container?",
+                options: [
+                    "a) .container-fixed",
+                    "b) .container-fluid",
+                    "c) .container",
+                    "d) All of the above"
+                ],
+                answer: "c",
+                explanation: "In Bootstrap, a container is used to set the content's margins dealing with the responsive behaviors of your layout. The .container class is used to create boxed content."
+            },
+            {
+                question: "4) How many columns are allowed in a bootstrap grid system?",
+                options: [
+                    "a) 2",
+                    "b) 12",
+                    "c) 3",
+                    "d) 5"
+                ],
+                answer: "b",
+                explanation: "The Bootstrap Grid System allows up to 12 columns across the page. You can use all 12 columns individually, or you can group the columns together to create wider columns."
+            },
+            {
+                question: "5) Which of the following class in bootstrap is used to create a big box for calling extra attention?",
+                options: [
+                    "a) .box",
+                    "b) .container",
+                    "c) .container-fluid",
+                    "d) .jumbotron"
+                ],
+                answer: "d",
+                explanation: "A Bootstrap jumbotron specifies a big box for getting extra attention to some special content or information. It is displayed as a grey box with rounded corners. It can also enlarge the font sizes of the text inside it. The class .jumbotron within the <div> element is used to create a jumbotron."
+            },
+            {
+                question: "6) The correct syntax of creating a standard navigation bar is -",
+                options: [
+                    "a) < nav class=\"navigationbar navbar\">",
+                    "b) < nav class=\"navbar navbar-default\">",
+                    "c) < nav class=\"nav navbar\">",
+                    "d) < nav class=\"navbar default\">"
+                ],
+                answer: "b",
+                explanation: "A navigation bar is like a navigation header that is placed at the top of the page. You can collapse or extend it according to the screen size. You can create a standard navigation bar at the top of the page with <nav class=\"navbar navbar-default\">."
+            },
+            {
+                question: "7) Which of the following is the correct syntax of creating a standard navigation tab?",
+                options: [
+                    "a) < ul class=\"navigation nav-tabs\">",
+                    "b) < ul class=\"nav tab\">",
+                    "c) < ul class=\"nav nav-tabs\">",
+                    "d) < ul class=\"navigation tabs\">"
+                ],
+                answer: "c",
+                explanation: "We can create a basic navigation tab with <ul class=\"nav nav-tabs\">."
+            },
+            {
+                question: "8) Which of the following class is used to create a black navigation bar?",
+                options: [
+                    "a) .navbar-default",
+                    "b) .navbar-inverse",
+                    "c) .navbar-black",
+                    "d) .navbar-dark"
+                ],
+                answer: "b",
+                explanation: "Inverted navigation bar provides an alternative black navbar. It can be used to style the default navigation bar by changing .navbar-default class into .navbar-inverse class."
+            },
+            {
+                question: "9) The plugin used to create a cycle through elements as a slideshow is -",
+                options: [
+                    "a) slideshow",
+                    "b) scrollspy",
+                    "c) carousel",
+                    "d) None of the above"
+                ],
+                answer: "c",
+                explanation: "The Bootstrap carousel is a flexible, responsive way that is used to add a slider to your webpage. The carousel plugin is a component for cycling through an element, like a slideshow. If you want to add plugin functionality individually, then you have to use carousel.js file or all at once (using \"bootstrap.js\" or \"bootstrap.min.js\")."
+            },
+            {
+                question: "10) Which of the following class in Bootstrap is used to create a dropdown menu?",
+                options: [
+                    "a) .dropdown",
+                    "b) .select",
+                    "c) .select-list",
+                    "d) None of the above"
+                ],
+                answer: "a",
+                explanation: "Dropdown menus are toggleable, contextual menus, used for displaying links in a list format. It facilitates users to choose one value from a predefined list. We have to wrap dropdown menu within the class .dropdown to create Bootstrap Dropdown."
+            },
+            {
+                question: "11) Which of the following class in Bootstrap is used to create a basic list group?",
+                options: [
+                    "a) .grouped-list",
+                    "b) .select-list",
+                    "c) .list-group",
+                    "d) .list-grouped"
+                ],
+                answer: "c",
+                explanation: "The class \".list-group\" within the <ul> element and the class \".list-group-item\" within the <li> element are used to create a basic list group. Bootstrap list group is used to create a group of list with list items."
+            },
+            {
+                question: "12) The class used to shape an image to a circle is -",
+                options: [
+                    "a) .img-rounded",
+                    "b) .img-circle",
+                    "c) .img-rounded",
+                    "d) None of the above"
+                ],
+                answer: "b",
+                explanation: "The class .img-circle is used to shape the image into a circle (IE8 does not support rounded corners)."
+            },
+            {
+                question: "14) Which of the following class in Bootstrap is used to create a large button?",
+                options: ["a) .btn-xl", "b) .btn-lrg", "c) .btn-large", "d) .btn-lg"],
+                answer: "d",
+                explanation: "We can use the .btn-lg class in bootstrap to create a large button."
+            },
+            {
+                question: "15) Which of the following plugin in Bootstrap is used to create a modal window?",
+                options: ["a) popup", "b) alert", "c) modal", "d) window"],
+                answer: "c",
+                explanation: "The bootstrap modal plugin is a dialog box/popup window that is displayed on top of the current page."
+            },
+            {
+                question: "16) Which of the following class in Bootstrap is used to create basic pagination?",
+                options: ["a) .page", "b) .pagin", "c) .paginate", "d) .pagination"],
+                answer: "d",
+                explanation: "Pagination is used to sort the web pages of your website in an organized manner. The .pagination class is used to get pagination."
+            },
+            {
+                question: "17) Which of the following class in Bootstrap is used to create a badge?",
+                options: ["a) .tag", "b) .badge", "c) .page", "d) .flag"],
+                answer: "b",
+                explanation: "Bootstrap Badges are numerical indicators used to show item counts. The class .badge is used to create badges."
+            },
+            {
+                question: "18) The class in Bootstrap used to provide rounded corners to the image is -",
+                options: ["a) .img-circle", "b) .image-circle", "c) .image-rounded", "d) .img-rounded"],
+                answer: "d",
+                explanation: "The class .img-rounded is used to add rounded corners to an image. It adds border-radius: 6px."
+            },
+            {
+                question: "19) Which of the following class in Bootstrap is used to create a panel?",
+                options: ["a) .panel", "b) .container", "c) .box", "d) .jumbotron"],
+                answer: "a",
+                explanation: "In Bootstrap, a panel is a bordered box with some padding. The class .panel is used within the <div> element."
+            },
+            {
+                question: "20) Using which of the following, we can create a pager in Bootstrap?",
+                options: ["a) .carousel", "b) .collapse", "c) .pager", "d) None of the above"],
+                answer: "c",
+                explanation: "Bootstrap pager is a form of pagination. The .pager class is used within the <ul> element to create previous/next buttons."
+            },
+            {
+                question: "21) The class in Bootstrap which is used to specify the collapsible elements is -",
+                options: ["a) .collapse", "b) .carousel", "c) .pager", "d) None of the above"],
+                answer: "a",
+                explanation: "Bootstrap collapse is used when you want to hide and show a large amount of content. The .collapse class is used for collapsible elements."
+            },
+            {
+                question: "22) Which of the following class in Bootstrap is used to create a well?",
+                options: ["a) .wel", "b) .well", "c) .well-container", "d) .container-well"],
+                answer: "b",
+                explanation: "In Bootstrap, wells are used to add a rounded border around an element with a gray background. The class .well is used within the <div> element."
+            },
+            {
+                question: "23) The class used for creating the large size wells is -",
+                options: ["a) .well-large", "b) .well-big", "c) .well-lg", "d) .well-sm"],
+                answer: "c",
+                explanation: "The .well-lg class is used for large wells."
+            },
+            {
+                question: "24) The class used for creating the small size wells is -",
+                options: ["a) .well-small", "b) .well-short", "c) .well-lg", "d) .well-sm"],
+                answer: "d",
+                explanation: "The .well-sm class is used for small wells."
+            },
+            {
+                question: "25) Which of the following class in Bootstrap is used for creating the large size modals?",
+                options: ["a) .modal-large", "b) .modal-sm", "c) .modal-big", "d) .modal-lg"],
+                answer: "d",
+                explanation: "The .modal-lg class is used for large modals."
+            },
+            {
+                question: "26) Which of the following class in Bootstrap is used for creating the small size modals?",
+                options: ["a) .modal-large", "b) .modal-sm", "c) .modal-big", "d) .modal-lg"],
+                answer: "b",
+                explanation: "The .modal-sm class is used for creating small modals."
+            },
+            {
+                question: "27) Which of the following class in Bootstrap is used to indicate the uppercased text?",
+                options: [
+                    "a) .text-capitalize",
+                    "b) .text-upper",
+                    "c) .uppercase",
+                    "d) .text-uppercase"
+                ],
+                answer: "d",
+                explanation: "We can use the .text-uppercase class to make the text appear in uppercase."
+            },
+            {
+                question: "28) Which of the following plugin is used to create a tooltip?",
+                options: [
+                    "a) popover",
+                    "b) tooltip",
+                    "c) modal",
+                    "d) None of the above"
+                ],
+                answer: "b",
+                explanation: "Tooltips are a great way to display extra information about something when the user moves the mouse cursor over an element."
+            },
+            {
+                question: "29) Which of the following is the correct syntax to insert a search icon?",
+                options: [
+                    "a) <span class = 'glyph glyphicon-search'> </span>",
+                    "b) <span class = 'glyphicon glyph-search'> </span>",
+                    "c) <span class = 'glyphicon glyphicon-search'> </span>",
+                    "d) <span class = 'glyphicon-search'> </span>"
+                ],
+                answer: "c",
+                explanation: "Glyphicons are the icon fonts that are used in web projects. Bootstrap provides 260 Glyphicons from the Glyphicons Halflings set. The correct syntax of inserting the search icon using Bootstrap is: <span class = 'glyphicon glyphicon-search'> </span>."
+            },
+            {
+                question: "30) Which of the following class is used to add a heading to the panel?",
+                options: [
+                    "a) .panel-head",
+                    "b) .panel-header",
+                    "c) .panel-heading",
+                    "d) .panel-content"
+                ],
+                answer: "c",
+                explanation: "In Bootstrap, a panel is a bordered box with some padding around its element. The .panel-heading class is used to add a heading to the panel."
+            },
+            {
+                question: "31) Which of the following is the correct method to add a success button?",
+                options: [
+                    "a) < button class = 'btn btn-success'> success </button>",
+                    "b) < button class = 'btn button-success'> success </button>",
+                    "c) < button class = 'button btn-success'> success </button>",
+                    "d) < button class = 'button btn-primary'> success </button>"
+                ],
+                answer: "a",
+                explanation: "There are various styles to add a button in Bootstrap. The syntax for creating a success button in Bootstrap is: <button class = 'btn btn-success'> success </button>."
+            },
+            {
+                question: "32. Which of the following class in Bootstrap is used to create a label?",
+                options: [
+                    "a) .label",
+                    "b) .badge",
+                    "c) .flag",
+                    "d) .popover"
+                ],
+                answer: "a",
+                explanation: "Bootstrap labels are used to specify additional information about elements. The .label class is used to display labels."
+            },
+            {
+                question: "33. Is it true that the Bootstrap grid system works across multiple devices?",
+                options: [
+                    "a) True",
+                    "b) False",
+                    "c) Can't say",
+                    "d) May be"
+                ],
+                answer: "a",
+                explanation: "Bootstrap Grid System is responsive, and the columns are re-arranged automatically according to the screen size."
+            },
+            {
+                question: "34. Glyphicons in Bootstrap are used for -",
+                options: [
+                    "a) Using different icons on a webpage such as print, envelope, etc.",
+                    "b) Removing different icons on the page",
+                    "c) Selecting different icons on the page",
+                    "d) None of the above"
+                ],
+                answer: "a",
+                explanation: "Glyphicons in Bootstrap are used to display various icons such as print, envelope, etc."
+            },
+            {
+                question: "35. What is the default layout of the Bootstrap form?",
+                options: [
+                    "a) Horizontal",
+                    "b) Inline",
+                    "c) Vertical",
+                    "d) None of the above"
+                ],
+                answer: "c",
+                explanation: "In Bootstrap, the default form layout is vertical. Horizontal and inline layouts require additional classes."
+            },
+            {
+                question: "36. Which of the following class indicates the capitalized text?",
+                options: [
+                    "a) .text-capitalize",
+                    "b) .text-upper",
+                    "c) .uppercase",
+                    "d) .text-uppercase"
+                ],
+                answer: "a",
+                explanation: "The .text-capitalize class is used to capitalize the first letter of each word in the text."
+            },
+            {
+                question: "37. The class used to right align the navigation bar buttons is -",
+                options: [
+                    "a) .navbar-rgt",
+                    "b) .navbar-btn",
+                    "c) .navbar-right",
+                    "d) .navbar-default"
+                ],
+                answer: "c",
+                explanation: "The .navbar-right class aligns the navigation bar buttons to the right."
+            },
+            {
+                question: "38. Which of the following class is used to create a thumbnail image?",
+                options: [
+                    "a) .img-circle",
+                    "b) .img-nail",
+                    "c) .img-thumb",
+                    "d) .img-thumbnail"
+                ],
+                answer: "d",
+                explanation: "The .img-thumbnail class styles an image as a thumbnail with a border and padding."
+            },
+            {
+                question: "39. Which of the following class in Bootstrap is used to create a button as a link?",
+                options: [
+                    "a) .btn-anchor",
+                    "b) .btn-link",
+                    "c) .btn-hyperlink",
+                    "d) None of the above"
+                ],
+                answer: "b",
+                explanation: "The .btn-link class styles a button to look like a hyperlink."
+            },
+            {
+                question: "40. Which of the following grid class in Bootstrap is used for desktops?",
+                options: [
+                    "a) xs",
+                    "b) sm",
+                    "c) lg",
+                    "d) md"
+                ],
+                answer: "d",
+                explanation: "The 'md' class is used for medium-sized screens such as desktops."
+            },
+            {
+                question: "41. The class 'xs' in Bootstrap is used for -",
+                options: [
+                    "a) tablets",
+                    "b) phones",
+                    "c) desktop",
+                    "d) All of the above"
+                ],
+                answer: "b",
+                explanation: "The 'xs' class is used for extra-small devices such as mobile phones."
+            },
+            {
+                question: "42) Which of the following class in Bootstrap is used to create an animated progress bar?",
+                options: [
+                    "a) .active",
+                    "b) .progress-success",
+                    "c) .progress-active",
+                    "d) None of the above"
+                ],
+                answer: "a",
+                explanation: "The class .active is used to create an animated progress bar."
+            },
+            {
+                question: "43) Which of the following statement is correct about the Bootstrap wells?",
+                options: [
+                    "a) By default, the size of wells is medium.",
+                    "b) Using .well-sm and .well-lg classes, we can change the size of wells.",
+                    "c) The .well-sm class is for small wells, and the .well-lg class is for large wells. And both classes should be used in conjunction with .well class.",
+                    "d) All of the above"
+                ],
+                answer: "d",
+                explanation: "By default, the well size is medium, but you can use .well-sm for small wells and .well-lg for large wells."
+            },
+            {
+                question: "44) Which of the following is correct about the Bootstrap Grid system?",
+                options: [
+                    "a) The Bootstrap Grid system allows 12 columns across the page.",
+                    "b) Bootstrap Grid system is responsive.",
+                    "c) Both (a) and (b)",
+                    "d) Neither (a) nor (b)"
+                ],
+                answer: "c",
+                explanation: "The Bootstrap Grid System allows up to 12 columns across the page and is responsive."
+            },
+            {
+                question: "45) Which of the following statement is true about jumbotron in Bootstrap?",
+                options: [
+                    "a) The .jumbotron class is used to create a jumbotron.",
+                    "b) It is generally used for getting extra attention. It enlarges the font-size of the text inside it.",
+                    "c) Both (a) and (b)",
+                    "d) Neither (a) nor (b)"
+                ],
+                answer: "c",
+                explanation: "A Bootstrap jumbotron is used to highlight content and enlarges text inside it."
+            },
+            {
+                question: "46) Which of the following statement is true about responsive images in Bootstrap?",
+                options: [
+                    "a) We can use the .img-responsive class to the <img> tag to create responsive images.",
+                    "b) The responsive images adjust themselves automatically to fit according to the screen size.",
+                    "c) Both (a) and (b)",
+                    "d) Neither (a) nor (b)"
+                ],
+                answer: "c",
+                explanation: "Adding the .img-responsive class makes images scale nicely to fit their parent element."
+            },
+            {
+                question: "47) Which of the following set of classes in the Bootstrap grid system used to define the screen size?",
+                options: [
+                    "a) small, xs, lg, extra-large",
+                    "b) xs, medium, lg, sm",
+                    "c) sm, mg, lg",
+                    "d) xs, sm, md, lg"
+                ],
+                answer: "d",
+                explanation: "Bootstrap uses xs (phones), sm (tablets), md (desktops), and lg (large desktops) for screen sizes."
+            },
+            {
+                question: "48) Which of the following class in Bootstrap is used to style a table with borders surrounding every element?",
+                options: [
+                    "a) .table-striped",
+                    "b) .table-bordered",
+                    "c) .table-border",
+                    "d) .table-condensed"
+                ],
+                answer: "b",
+                explanation: "The .table-bordered class is used to add borders on all sides of the table and cells."
+            },
+            {
+                question: "49) Which of the following class in Bootstrap is used to style a table with a light gray background to rows when the user moves the cursor over them?",
+                options: [
+                    "a) .table-striped",
+                    "b) .table-bordered",
+                    "c) .table-border",
+                    "d) .table-hover"
+                ],
+                answer: "d",
+                explanation: "The .table-hover class is used to enable a hover state on table rows."
+            },
+            {
+                question: "50) The scrollspy plugin in Bootstrap automatically updates the links in a navigation list based on scroll position -",
+                options: [
+                    "a) True",
+                    "b) False",
+                    "c) Can't say",
+                    "d) May be"
+                ],
+                answer: "a",
+                explanation: "The Bootstrap Scrollspy plugin automatically updates links in a navigation list based on scroll position."
+            },
+            {
+                question: "51. The .container class provides a full-width container, spanning the entire width of the screen.",
+                options: [
+                    "A) True",
+                    "B) False",
+                    "C) Only on small screens",
+                    "D) None of the above"
+                ],
+                answer: "B",
+                explanation: "The .container class provides a responsive fixed-width container. To span the entire width, .container-fluid should be used."
+            },
+            {
+                question: "52. Which class provides a responsive fixed-width container?",
+                options: [
+                    "A) .container-fluid",
+                    "B) .container",
+                    "C) .row",
+                    "D) .col"
+                ],
+                answer: "B",
+                explanation: "The .container class provides a responsive fixed-width container, while .container-fluid spans the full width."
+            },
+            {
+                question: "53. Which contextual class is used to create an orange text color?",
+                options: [
+                    "A) .text-warning",
+                    "B) .text-orange",
+                    "C) .text-primary",
+                    "D) .text-danger"
+                ],
+                answer: "A",
+                explanation: "Bootstrap uses .text-warning for yellow/orange text, .text-danger for red, and .text-primary for blue."
+            },
+            {
+                question: "54. The Bootstrap grid system is based on how many columns?",
+                options: [
+                    "A) 10",
+                    "B) 12",
+                    "C) 16",
+                    "D) 8"
+                ],
+                answer: "B",
+                explanation: "Bootstrap's grid system divides the layout into 12 columns to create flexible and responsive designs."
+            },
+            {
+                question: "55. Which class adds zebra-stripes to a table?",
+                options: [
+                    "A) .table-striped",
+                    "B) .table-bordered",
+                    "C) .table-hover",
+                    "D) .table-dark"
+                ],
+                answer: "A",
+                explanation: "The .table-striped class applies alternating row colors to a table."
+            },
+            {
+                question: "56. Which class shapes an image to a circle?",
+                options: [
+                    "A) .img-thumbnail",
+                    "B) .img-circle",
+                    "C) .img-rounded",
+                    "D) .rounded-circle"
+                ],
+                answer: "D",
+                explanation: "The .rounded-circle class makes an image circular, replacing the older .img-circle class."
+            },
+            {
+                question: "57. Which class is used to create a big box for calling extra attention?",
+                options: [
+                    "A) .alert-box",
+                    "B) .highlight-box",
+                    "C) .jumbotron",
+                    "D) .callout-box"
+                ],
+                answer: "C",
+                explanation: "The .jumbotron class creates a large box for attention-grabbing content."
+            },
+            {
+                question: "58. Which class is used to create a button group?",
+                options: [
+                    "A) .btn-group",
+                    "B) .group-btn",
+                    "C) .button-group",
+                    "D) .btn-set"
+                ],
+                answer: "A",
+                explanation: "The .btn-group class groups multiple buttons together."
+            },
+            {
+                question: "59. Which button class is used to create a large button?",
+                options: [
+                    "A) .btn-large",
+                    "B) .btn-lg",
+                    "C) .btn-big",
+                    "D) .btn-xl"
+                ],
+                answer: "B",
+                explanation: "The .btn-lg class makes a button larger."
+            },
+            {
+                question: "60. Which class is used to create a badge?",
+                options: [
+                    "A) .badge",
+                    "B) .label-badge",
+                    "C) .tag",
+                    "D) .marker"
+                ],
+                answer: "A",
+                explanation: "The .badge class adds badges (small notification indicators)."
+            },
+            {
+                question: "61. Which class is used to create a loader?",
+                options: [
+                    "a) .spinner",
+                    "b) .spinner-border",
+                    "c) .loading",
+                    "d) .progress-bar"
+                ],
+                answer: "b",
+                explanation: "The .spinner-border class creates a loading spinner."
+            },
+
+            {
+                question: "62. Which class is used to create a basic pagination?",
+                options: [
+                    "a) .pagination",
+                    "b) .page-links",
+                    "c) .nav-pagination",
+                    "d) .pager"
+                ],
+                answer: "a",
+                explanation: "The .pagination class creates paginated navigation."
+            },
+
+            {
+                question: "63. Which class is used to create a basic list group?",
+                options: [
+                    "a) .list-group",
+                    "b) .ul-list",
+                    "c) .grouped-list",
+                    "d) .nav-list"
+                ],
+                answer: "a",
+                explanation: "The .list-group class styles list elements as grouped items."
+            },
+
+            {
+                question: "64. Which class adds a heading to a card?",
+                options: [
+                    "a) .card-title",
+                    "b) .card-header",
+                    "c) .card-heading",
+                    "d) .card-head"
+                ],
+                answer: "b",
+                explanation: "The .card-header class adds a header section to a card."
+            },
+
+            {
+                question: "65. Which class indicates a dropdown menu?",
+                options: [
+                    "a) .dropdown",
+                    "b) .dropdown-toggle",
+                    "c) .dropdown-menu",
+                    "d) .dropdown-list"
+                ],
+                answer: "c",
+                explanation: "The .dropdown-menu class creates a dropdown menu in Bootstrap."
+            },
+
+            {
+                question: "66. Which class is used to create a vertical navigation bar?",
+                options: [
+                    "a) .nav-vertical",
+                    "b) .navbar-vertical",
+                    "c) .nav flex-column",
+                    "d) .nav-column"
+                ],
+                answer: "c",
+                explanation: "The .nav flex-column class creates a vertical navigation bar."
+            },
+
+            {
+                question: "67. Which component is used to cycle through elements, like a slideshow?",
+                options: [
+                    "a) .carousel",
+                    "b) .slideshow",
+                    "c) .gallery",
+                    "d) .slider"
+                ],
+                answer: "a",
+                explanation: "The .carousel class enables slideshow-like cycling of content."
+            },
+
+            {
+                question: "68. Which contextual class indicates a successful or positive action?",
+                options: [
+                    "a) .text-success",
+                    "b) .text-primary",
+                    "c) .text-info",
+                    "d) .text-danger"
+                ],
+                answer: "a",
+                explanation: "The .text-success class represents success (green text)."
+            },
+
+            {
+                question: "69. Which contextual class indicates a dangerous or potentially negative action?",
+                options: [
+                    "a) .text-warning",
+                    "b) .text-danger",
+                    "c) .text-alert",
+                    "d) .text-error"
+                ],
+                answer: "b",
+                explanation: "The .text-danger class represents danger or errors (red text)."
+            },
+
+            {
+                question: "70. Which class indicates uppercased text?",
+                options: [
+                    "a) .text-uppercase",
+                    "b) .text-bold",
+                    "c) .text-transform",
+                    "d) .uppercase"
+                ],
+                answer: "a",
+                explanation: "The .text-uppercase class converts text to uppercase."
+            },
+
+            {
+                question: "71. Which attribute is used to create a tooltip?",
+                options: [
+                    "a) data-title",
+                    "b) title",
+                    "c) tooltip-text",
+                    "d) data-tooltip"
+                ],
+                answer: "b",
+                explanation: "The title attribute defines tooltips in Bootstrap."
+            },
+
+            {
+                question: "72. A standard navigation tab is created with:",
+                options: [
+                    "a) .nav",
+                    "b) .nav-tabs",
+                    "c) .navbar-tabs",
+                    "d) .tab-nav"
+                ],
+                answer: "b",
+                explanation: "The .nav-tabs class creates navigation tabs."
+            },
+
+            {
+                question: "73. A standard navigation bar is created with:",
+                options: [
+                    "a) .nav",
+                    "b) .navbar",
+                    "c) .navbar-default",
+                    "d) .nav-bar"
+                ],
+                answer: "b",
+                explanation: "The .navbar class creates a navigation bar."
+            },
+
+            {
+                question: "74. Which class is used to style a close icon?",
+                options: [
+                    "a) .close",
+                    "b) .btn-close",
+                    "c) .icon-close",
+                    "d) .close-btn"
+                ],
+                answer: "b",
+                explanation: "The .btn-close class is used to style a close icon."
+            },
+
+            {
+                question: "75. Which class can be used to float an element to the right of the page?",
+                options: [
+                    "a) .float-right",
+                    "b) .float-end",
+                    "c) .align-right",
+                    "d) .pull-right"
+                ],
+                answer: "b",
+                explanation: "The .float-end class floats an element to the right."
+            }
+        ];
+
+
+        let userScore = 0;
+        let timeRemaining = 45 * 60; // 45 minutes in seconds
+
+        function loadQuestions() {
+            const container = document.getElementById("content");
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement("div");
+                questionDiv.className = "question";
+
+                const questionHTML = `
+                    <p><strong>${q.question}</strong></p>
+                    <ul>
+                        ${q.options.map((option, i) => `
+                            <li>
+                                <input type="checkbox" id="q${index}_option${i}" value="${String.fromCharCode(97 + i)}"> ${option}
+                            </li>`).join("")}
+                    </ul>
+                `;
+                questionDiv.innerHTML = questionHTML;
+                container.appendChild(questionDiv);
+            });
+        }
+        function submitAnswers() {
+            const studentName = document.getElementById("studentName").value.trim();
+
+            if (!studentName) {
+                alert("Please enter your name before submitting the test.");
+                return;
+            }
+
+            let allQuestionsAnswered = true;
+
+            questions.forEach((q, index) => {
+                let questionAnswered = false;
+
+                // Check if any checkbox is selected for this question
+                for (let i = 0; i < 4; i++) {
+                    const checkbox = document.getElementById(`q${index}_option${i}`);
+                    if (checkbox.checked) {
+                        questionAnswered = true;
+                        break;
+                    }
+                }
+
+                if (!questionAnswered) {
+                    allQuestionsAnswered = false;
+                }
+            });
+
+            if (!allQuestionsAnswered) {
+                alert("Please answer all the questions before submitting.");
+                return;
+            }
+
+            userScore = 0; // Reset score
+
+            questions.forEach((q, index) => {
+                let correctOption = q.answer;
+                let selectedOption = "";
+
+                // Check which checkbox is selected for this question
+                for (let i = 0; i < 4; i++) {
+                    const checkbox = document.getElementById(`q${index}_option${i}`);
+                    if (checkbox.checked) {
+                        selectedOption = checkbox.value;
+                    }
+                }
+
+                // Compare selected answer with the correct answer
+                if (selectedOption === correctOption) {
+                    userScore++;
+                }
+            });
+
+            // Show result in popup
+            const resultPopup = document.getElementById("resultPopup");
+            const resultMessage = document.getElementById("resultMessage");
+
+            // Calculate score percentage
+            const percentage = (userScore / questions.length) * 100;
+
+            if (percentage >= 80) {
+                resultMessage.innerHTML = `Congratulations "${studentName}!"<br>You have passed the test with ${percentage.toFixed(2)}%`;
+
+                // resultMessage.textContent = `Congratulations "${studentName}!" You have passed the test with ${percentage.toFixed(2)}%`;
+            } else {
+                resultMessage.innerHTML = `Try Again, "${studentName}!"<br>You scored ${percentage.toFixed(2)}%!<br> Passing Marks: 80% `;
+
+                // resultMessage.textContent = `Try Again, "${studentName}!" You scored ${percentage.toFixed(2)}% ! Passing Marks :80% `;
+            }
+
+            // Display the result popup
+            resultPopup.style.display = "block";
+            document.getElementById("score").textContent = `Your score: ${userScore}`;
+        }
+
+
+
+        async function downloadFile() {
+            const studentName = document.getElementById("studentName").value.trim();
+            if (!studentName) {
+                alert("Please enter your name before downloading the file.");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            let y = 10;
+            doc.text(`Student Name: ${studentName}`, 10, y);
+            y += 10;
+            questions.forEach((q, index) => {
+                let questionText = `${q.question}`;
+                let optionsText = `Options:\n${q.options.join("\n")}`;
+                let answerText = `Answer: ${q.answer}`;
+                let explanationText = `Explanation: ${q.explanation}\n\n`;
+                doc.setTextColor(255, 0, 0);  // Red for question
+                doc.text(questionText, 10, y, { maxWidth: 190 });
+                y += 12;
+
+                doc.setTextColor(0, 0, 255);  // Blue for options
+                doc.text(optionsText, 10, y, { maxWidth: 190 });
+                y += 12 * q.options.length;
+
+                doc.setTextColor(0, 128, 0);  // Green for answer
+                doc.text(answerText, 10, y, { maxWidth: 190 });
+                y += 10;
+
+
+                doc.setTextColor(255, 204, 0);  // Yellow for explanation
+                doc.text(explanationText, 10, y, { maxWidth: 190 });
+                y += 25;
+
+                if (y > 270) {
+                    doc.addPage();
+                    y = 10;
+                }
+            });
+            doc.save(`${studentName}_questions_and_answers.pdf`);
+        }
+
+
+
+        function updateTimer() {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! The test will be submitted automatically.");
+                submitAnswers();
+            } else {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById("timer").textContent = `Time Left: ${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+            }
+        }
+
+        // Start the timer
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Load questions when the page is ready
+        document.addEventListener("DOMContentLoaded", loadQuestions);
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS BASIC TEST</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <style>
+        .answer {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        /* Style for the result popup */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            display: none;
+        }
+
+        .popup h2,
+        .name-section,
+        .timer {
+            background: linear-gradient(45deg, red, green, yellow, brown, pink, blue, green);
+            background-color: rgba(0, 0, 0, 0);
+            background-size: auto;
+            background-size: 300% 300%;
+            animation: color 12s ease-in-out infinite;
+            text-align: center;
+            color: white;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        .popup button,
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bolder;
+            margin-top: 20px;
+        }
+
+        .popup button:hover {
+            background-color: #45a049;
+        }
+
+        .timer {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #f3f3f3;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .name-section {
+            background-color: #f3f3f3;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+
+        #score {
+            visibility: hidden;
+        }
+
+
+
+
+
+
+
+        @keyframes color {
+            0% {
+                background-position: 0 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0 50%;
+            }
+        }
+
+        @media screen and (max-width:500px) {
+            .timer {
+                font-size: 15px;
+                padding: 2px;
+            }
+
+            .name-section h1 {
+                font-size: 20px;
+                margin-top: 25px;
+            }
+
+            .name-section p {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="timer" id="timer">Time Left: 2:00</div>
+    <div class="name-section">
+        <h1>JAVASCRIPT BASIC TEST</h1>
+        <P>Answer all the questions within the given time</P>
+        <label for="studentName" style="margin-bottom: 20px; display: inline-block;">Name:</label>
+        <input type="text" id="studentName" placeholder="Enter Your name">
+    </div>
+
+
+    <div id="content"></div>
+    <button onclick="submitAnswers()">Submit Answers</button>
+
+    <!-- Result Popup -->
+    <div id="resultPopup" class="popup">
+        <h2 id="resultMessage"></h2>
+        <button onclick="downloadFile()">Download Questions and Answers</button>
+    </div>
+
+    <p id="score">Your score: 0</p>
+
+    <script>
+        const questions = [
+            {
+                question: "1. Who created JavaScript?",
+                options: [
+                    "a) Dennis Ritchie",
+                    "b) Brendan Eich",
+                    "c) Guido van Rossum",
+                    "d) James Gosling"
+                ],
+                answer: "b",
+                explanation: "Brendan Eich created JavaScript in 1995 while working at Netscape."
+            },
+            {
+                question: "2. In which year was JavaScript created?",
+                options: [
+                    "a) 1990",
+                    "b) 1995",
+                    "c) 2000",
+                    "d) 2015"
+                ],
+                answer: "b",
+                explanation: "JavaScript was created in 1995 and later standardized as ECMAScript."
+            },
+            {
+                question: "3. What was JavaScript's original name?",
+                options: [
+                    "a) ECMAScript",
+                    "b) LiveScript",
+                    "c) TypeScript",
+                    "d) JScript"
+                ],
+                answer: "b",
+                explanation: "JavaScript was originally called LiveScript before being renamed by Netscape."
+            },
+            {
+                question: "4. Which company developed JavaScript?",
+                options: [
+                    "a) Microsoft",
+                    "b) Sun Microsystems",
+                    "c) Netscape",
+                    "d) Google"
+                ],
+                answer: "c",
+                explanation: "JavaScript was developed by Netscape in 1995."
+            },
+            {
+                question: "5. JavaScript is primarily used for:",
+                options: [
+                    "a) Machine Learning",
+                    "b) Web Development",
+                    "c) Database Management",
+                    "d) Operating Systems"
+                ],
+                answer: "b",
+                explanation: "JavaScript is mainly used for web development to create dynamic and interactive web pages."
+            },
+            {
+                question: "6. Which naming convention is commonly used for JavaScript variables?",
+                options: [
+                    "a) snake_case",
+                    "b) PascalCase",
+                    "c) camelCase",
+                    "d) kebab-case"
+                ],
+                answer: "c",
+                explanation: "JavaScript variables typically follow camelCase naming conventions."
+            },
+            {
+                question: "7. What are correct ways to write variable names?",
+                options: [
+                    "a) Camel Case as 'let firstName = 'John';",
+                    "b) Underscore Naming (snake_case) as 'let first_name = 'John';",
+                    "c) Ends with a Letter as 'let firstname99 = 'John';",
+                    "d) All"
+                ],
+                answer: "d",
+                explanation: "All are correct."
+            },
+
+            {
+                question: "8. Which of the following is an INVALID variable name in JavaScript?",
+                options: [
+                    "a) let first name = 'John';",
+                    "b) let 99price = 100;",
+                    "c) let first-user = 'Alice';",
+                    "d) All"
+                ],
+                answer: "d",
+                explanation: "All are correct."
+            },
+            {
+                question: "9. Are JavaScript and Java same in JavaScript?",
+                options: [
+                    "a) No",
+                    "b) Yes",
+                    "c) Both are programming language",
+                    "d) a and c"
+                ],
+                answer: "c",
+                explanation: "both are correct."
+            },
+            {
+                question: "10. What does an underscore (_) before a variable name indicate in JavaScript?",
+                options: [
+                    "a) It is a public variable",
+                    "b) It is a private variable",
+                    "c) It is a constant",
+                    "d) It is a function"
+                ],
+                answer: "b",
+                explanation: "An underscore (_) before a variable name is a common convention to indicate private variables."
+            },
+            {
+                question: "11. What is the scope of a var variable?",
+                options: [
+                    "a) Block scope",
+                    "b) Function scope",
+                    "c) Global scope only",
+                    "d) Module scope"
+                ],
+                answer: "b",
+                explanation: "The 'var' keyword has function scope, meaning it is accessible throughout the function it is declared in."
+            },
+            {
+                question: "12. Which keyword allows reassignment of a variable?",
+                options: [
+                    "a) const",
+                    "b) let",
+                    "c) var",
+                    "d) Both let and var"
+                ],
+                answer: "d",
+                explanation: "'let' and 'var' allow reassignment, while 'const' does not."
+            },
+            {
+                question: "13. What happens when a const variable is reassigned?",
+                options: [
+                    "a) The program runs normally",
+                    "b) A warning appears",
+                    "c) It throws an error",
+                    "d) The variable resets to null"
+                ],
+                answer: "c",
+                explanation: "Reassigning a 'const' variable results in an error."
+            },
+            {
+                question: "14. What do you mean by undefined?",
+                options: [
+                    "a) defined but not assigned",
+                    "b) not defined but assigned only",
+                    "c) defined",
+                    "d) None of the above"
+                ],
+                answer: "b",
+                explanation: "not defined but assigned only"
+            },
+            {
+                question: "15. What is the preferred way to declare a variable that should not be reassigned?",
+                options: [
+                    "a) var",
+                    "b) let",
+                    "c) const",
+                    "d) dynamic"
+                ],
+                answer: "c",
+                explanation: "'const' is the preferred choice for declaring variables that should not change."
+            },
+            {
+                question: "16. What type of data structure is { name: 'Alice', age: 25 }?",
+                options: [
+                    "a) Array",
+                    "b) Object",
+                    "c) Function",
+                    "d) String"
+                ],
+                answer: "b",
+                explanation: "Curly braces ({}) define objects in JavaScript."
+            },
+            {
+                question: "17. What type of data structure is { name, 25, 7}?",
+                options: [
+                    "a) Array",
+                    "b) Object",
+                    "c) Function",
+                    "d) String"
+                ],
+                answer: "a",
+                explanation: "Null"
+            },
+            {
+                question: "18. What does typeof null return in JavaScript?",
+                options: [
+                    "a) 'null'",
+                    "b) 'object'",
+                    "c) 'undefined'",
+                    "d) 'string'"
+                ],
+                answer: "b",
+                explanation: "'typeof null' returns 'object' due to a historical bug in JavaScript."
+            },
+            {
+                question: "19. Which of the following is not a JavaScript data type?",
+                options: [
+                    "a) number",
+                    "b) string",
+                    "c) character",
+                    "d) boolean"
+                ],
+                answer: "c",
+                explanation: "JavaScript does not have a 'character' data type; characters are represented as strings."
+            },
+            {
+                question: "20. Which of the following is not a primitive data type in JavaScript?",
+                options: [
+                    "a) boolean",
+                    "b) string",
+                    "c) object",
+                    "d) number"
+                ],
+                answer: "c",
+                explanation: "'object' is not a primitive data type in JavaScript; it is a reference type."
+            },
+            {
+                question: "21. Given `var x = 30; var y = 20;`, what will be the output of `document.write(x + y + '<br>')`?",
+                options: [
+                    "a) 10",
+                    "b) 50",
+                    "c) 600",
+                    "d) 1.5"
+                ],
+                answer: "b",
+                explanation: "x = 30 and y = 20, so `x + y = 30 + 20 = 50`."
+            },
+            {
+                question: "22. Given `var x = 30; var y = 20;`, what will be the result of `document.write(x - y + '<br>')`?",
+                options: [
+                    "a) 10",
+                    "b) 50",
+                    "c) 600",
+                    "d) 1.5"
+                ],
+                answer: "a",
+                explanation: "x = 30 and y = 20, so `x - y = 30 - 20 = 10`."
+            },
+            {
+                question: "23. Given `var x = 30; var y = 20;`, what is the output of `document.write(x * y + '<br>')`?",
+                options: [
+                    "a) 10",
+                    "b) 50",
+                    "c) 600",
+                    "d) 1.5"
+                ],
+                answer: "c",
+                explanation: "x = 30 and y = 20, so `x * y = 30 * 20 = 600`."
+            },
+            {
+                question: "24. Given `var x = 30; var y = 20;`, what will be the result of `document.write(x / y + '<br>')`?",
+                options: [
+                    "a) 10",
+                    "b) 50",
+                    "c) 600",
+                    "d) 1.5"
+                ],
+                answer: "d",
+                explanation: "x = 30 and y = 20, so `x / y = 30 / 20 = 1.5`."
+            },
+            {
+                question: "25. Given `var k = 2; var l = 3;`, what is the output of `document.write('value of Exponential is ', k ** l + '<br>')`?",
+                options: [
+                    "a) 6",
+                    "b) 8",
+                    "c) 9",
+                    "d) 12"
+                ],
+                answer: "b",
+                explanation: "k = 2 and l = 3, so `k ** l = 2 ** 3 = 8` (exponential operator)."
+            },
+            {
+                question: "26. Given `var m = 50; var n = 33;`, what is the remainder when `m` is divided by `n` (`document.write('value of remainder is ', m % n + '<br>')`)?",
+                options: [
+                    "a) 1",
+                    "b) 3",
+                    "c) 17",
+                    "d) 5"
+                ],
+                answer: "c",
+                explanation: "m = 50 and n = 33, so `m % n = 50 % 33 = 50 - (33 * 1) = 17`."
+            },
+            {
+                question: "27. Given `var n = 33;`, what is the final value of `n` after `n++`?",
+                options: [
+                    "a) 32",
+                    "b) 33",
+                    "c) 34",
+                    "d) 35"
+                ],
+                answer: "c",
+                explanation: "n = 33, and `n++` increments the value by 1, so `n = 34`."
+            },
+            {
+                question: "28. Given `var l = 3;`, what is the final value of `l` after `l--`?",
+                options: [
+                    "a) 2",
+                    "b) 3",
+                    "c) 4",
+                    "d) 5"
+                ],
+                answer: "a",
+                explanation: "l = 3, and `l--` decrements the value by 1, so `l = 2`."
+            },
+            {
+                question: "29. Which arithmetic operator is used for exponentiation in JavaScript?",
+                options: [
+                    "a) ^",
+                    "b) **",
+                    "c) ^^",
+                    "d) %"
+                ],
+                answer: "b",
+                explanation: "The exponentiation operator in JavaScript is `**`, as seen in `k ** l`."
+            },
+            {
+                question: "30. Given `var m = 50; var n = 33;`, what will `document.write(m % n + '<br>')` print?",
+                options: [
+                    "a) 10",
+                    "b) 15",
+                    "c) 17",
+                    "d) 20"
+                ],
+                answer: "c",
+                explanation: "Since `m = 50` and `n = 33`, `50 % 33 = 17` (the remainder of the division)."
+            },
+            {
+                question: "31. What will be the output of `document.write(typeof (c) + '<br>')` if `c = (a == b);`?",
+                options: [
+                    "a) string",
+                    "b) number",
+                    "c) boolean",
+                    "d) object"
+                ],
+                answer: "c",
+                explanation: "Since `c` stores the result of `a == b`, which is a boolean value, `typeof (c)` returns `boolean`."
+            },
+            {
+                question: "32. What is the data type of `b` where `let b = 20;`?",
+                options: [
+                    "a) string",
+                    "b) number",
+                    "c) boolean",
+                    "d) object"
+                ],
+                answer: "b",
+                explanation: "`b` is assigned the value `20`, which is a number."
+            },
+            {
+                question: "33. What is the output of `document.write(typeof (a) + '<br>')` where `let a = 10;`?",
+                options: [
+                    "a) string",
+                    "b) number",
+                    "c) boolean",
+                    "d) undefined"
+                ],
+                answer: "b",
+                explanation: "`a` is assigned `10`, which is a number."
+            },
+            {
+                question: "34. Given `let d = '10';`, what is the output of `document.write('data type of d is ', typeof (d) + '<br>')`?",
+                options: [
+                    "a) string",
+                    "b) number",
+                    "c) boolean",
+                    "d) undefined"
+                ],
+                answer: "a",
+                explanation: "Since `d` is assigned a value inside quotes (`'10'`), it is of type `string`."
+            },
+            {
+                question: "35. What will be the output of `document.write('data type of x is ', typeof (x) + '<br>')` if `var x;` is declared but not assigned a value?",
+                options: [
+                    "a) undefined",
+                    "b) null",
+                    "c) number",
+                    "d) object"
+                ],
+                answer: "a",
+                explanation: "In JavaScript, a variable declared but not assigned a value is `undefined`."
+            },
+            {
+                question: "36. What is the output of `typeof (y)` if `var y = undefined;`?",
+                options: [
+                    "a) null",
+                    "b) undefined",
+                    "c) object",
+                    "d) boolean"
+                ],
+                answer: "b",
+                explanation: "Since `y` is explicitly assigned `undefined`, `typeof (y)` returns `undefined`."
+            },
+            {
+                question: "37. What is the output of `typeof (z)` if `var z = null;`?",
+                options: [
+                    "a) undefined",
+                    "b) null",
+                    "c) object",
+                    "d) boolean"
+                ],
+                answer: "c",
+                explanation: "Due to JavaScript's internal representation, `typeof (null)` returns `object` (a known quirk)."
+            },
+            {
+                question: "38. What is the data type of an array in JavaScript (`typeof(arr)`) if `var arr = [a, b, 10, 20];`?",
+                options: [
+                    "a) array",
+                    "b) object",
+                    "c) list",
+                    "d) collection"
+                ],
+                answer: "b",
+                explanation: "In JavaScript, arrays are special types of objects, so `typeof (arr)` returns `object`."
+            },
+            {
+                question: "39. Which of the following is NOT a primitive data type in JavaScript?",
+                options: [
+                    "a) String",
+                    "b) Number",
+                    "c) Object",
+                    "d) Boolean"
+                ],
+                answer: "c",
+                explanation: "JavaScript has primitive types like String, Number, Boolean, Undefined, Null, and Symbol. Objects and Arrays are non-primitive types."
+            },
+
+            {
+                question: "40. Which of the following JavaScript methods is used to display output in the browser console?",
+                options: [
+                    "a) alert('Hello, World!');",
+                    "b) document.write('Hello, World!');",
+                    "c) console.log('Hello, World!');",
+                    "d) document.getElementById('demo').innerHTML = 'Hello, World!';",
+                    "e) All can be used"
+                ],
+                answer: "e",
+                explanation: "All can be used to display the output on the browsers but mostly c and b are used"
+            }
+
+        ];
+
+        let userScore = 0;
+        let timeRemaining = 30 * 60; // 30 minutes in seconds
+
+        function loadQuestions() {
+            const container = document.getElementById("content");
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement("div");
+                questionDiv.className = "question";
+
+                const questionHTML = `
+                    <p><strong>${q.question}</strong></p>
+                    <ul>
+                        ${q.options.map((option, i) => `
+                            <li>
+                                <input type="checkbox" id="q${index}_option${i}" value="${String.fromCharCode(97 + i)}"> ${option}
+                            </li>`).join("")}
+                    </ul>
+                `;
+                questionDiv.innerHTML = questionHTML;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function submitAnswers() {
+            const studentName = document.getElementById("studentName").value.trim();
+
+            if (!studentName) {
+                alert("Please enter your name before submitting the test.");
+                return;
+            }
+
+            userScore = 0; // Reset score
+            questions.forEach((q, index) => {
+                let correctOption = q.answer;
+                let selectedOption = "";
+
+                // Check which checkbox is selected for this question
+                for (let i = 0; i < 4; i++) {
+                    const checkbox = document.getElementById(`q${index}_option${i}`);
+                    if (checkbox.checked) {
+                        selectedOption = checkbox.value;
+                    }
+                }
+
+                // Compare selected answer with the correct answer
+                if (selectedOption === correctOption) {
+                    userScore++;
+                }
+            });
+
+            // Show result in popup
+            const resultPopup = document.getElementById("resultPopup");
+            const resultMessage = document.getElementById("resultMessage");
+
+            // Calculate score percentage
+            const percentage = (userScore / questions.length) * 100;
+
+            if (percentage >= 80) {
+                resultMessage.textContent = `Congratulations ${studentName}! You have passed the test with ${percentage.toFixed(2)}%`;
+            } else {
+                resultMessage.textContent = `Try Again ${studentName}! You scored ${percentage.toFixed(2)}%`;
+            }
+
+            // Display the result popup
+            resultPopup.style.display = "block";
+            document.getElementById("score").textContent = `Your score: ${userScore}`;
+        }
+
+
+        async function downloadFile() {
+            const studentName = document.getElementById("studentName").value.trim();
+            if (!studentName) {
+                alert("Please enter your name before downloading the file.");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            let y = 10;
+            doc.text(`Student Name: ${studentName}`, 10, y);
+            y += 10;
+            questions.forEach((q, index) => {
+                let questionText = `${index + 1}. ${q.question}`;
+                let optionsText = `Options:\n${q.options.join("\n")}`;
+                let answerText = `Answer: ${q.answer}`;
+                let explanationText = `Explanation: ${q.explanation}\n\n`;
+                doc.setTextColor(255, 0, 0);  // Red for question
+                doc.text(questionText, 10, y, { maxWidth: 190 });
+                y += 12;
+
+                doc.setTextColor(0, 0, 255);  // Blue for options
+                doc.text(optionsText, 10, y, { maxWidth: 190 });
+                y += 12 * q.options.length;
+
+                doc.setTextColor(0, 128, 0);  // Green for answer
+                doc.text(answerText, 10, y, { maxWidth: 190 });
+                y += 10;
+
+                doc.setTextColor(0, 128, 0);  // Green for answer
+                doc.text(explanationText, 10, y, { maxWidth: 190 });
+                y += 25;
+
+                if (y > 270) {
+                    doc.addPage();
+                    y = 10;
+                }
+            });
+            doc.save(`${studentName}_questions_and_answers.pdf`);
+        }
+
+
+        function updateTimer() {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! The test will be submitted automatically.");
+                submitAnswers();
+            } else {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById("timer").textContent = `Time Left: ${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+            }
+        }
+
+        // Start the timer
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Load questions when the page is ready
+        document.addEventListener("DOMContentLoaded", loadQuestions);
+    </script>
+</body>
+
+</html>
